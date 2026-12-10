@@ -7,8 +7,8 @@
 honestly whether they help: predictions written down first, strong existing methods as the comparison, and every
 result reported, whichever way it goes.*
 
-**DOI** [10.5281/zenodo.25067203](https://doi.org/10.5281/zenodo.25067203) (all versions; v0.1.0:
-10.5281/zenodo.25067204) · **Page** https://quantum.chilzer.com/applied · **Code** https://github.com/tchilzer2/cse-applied
+**DOI** [10.5281/zenodo.25067203](https://doi.org/10.5281/zenodo.25067203) (all versions; v0.2.0:
+10.5281/zenodo.25068800; v0.1.0: 10.5281/zenodo.25067204) · **Page** https://quantum.chilzer.com/applied · **Code** https://github.com/tchilzer2/cse-applied
 
 | Phase | Problem | Status |
 |---|---|---|

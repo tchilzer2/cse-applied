@@ -31,7 +31,7 @@ from csea.timing import labels  # noqa: E402
 
 SETTINGS = ("even", "odd")
 MAIN_SHOTS = 10_000          # per circuit per pass; 2 passes -> 20,000 per context per sentinel
-PILOT_SHOTS = 2_000
+PILOT_SHOTS = 700            # preview run (amendment 2026-12-10): main layout, 32 circuits, ~9.6 s
 MS_PER_SHOT_PRIOR = 0.34     # worst rate seen in the author's 22 past jobs (0.27-0.34 ms per shot)
 JOB_OVERHEAD_S = 3.0
 OUT = ROOT / "results" / "p2a"
@@ -182,9 +182,15 @@ def cmd_submit(a, which):
     b = svc.backend(ch["backend"])
     circs = transpiled(ch, b)
     if which == "pilot":
-        pubs = [(circs[("even", 0)],), (circs[("even", 7)],)]
+        # amendment 2026-12-10 (PREDICTIONS_P2A.md): the pilot is a preview run with the main run's exact layout
         shots = PILOT_SHOTS
-        meta = [("even", 0, 0), ("even", 7, 0)]
+        est = 2 * 16 * shots * a.ms_per_shot / 1000 + JOB_OVERHEAD_S
+        if est > a.cap:
+            sys.exit(f"Preview estimated {est:.1f} s, over the cap of {a.cap} s; not submitted.")
+        print(f"preview: {shots} shots per circuit x 32 circuits, estimated {est:.1f} s (cap {a.cap} s)")
+        order = [(s, lev) for s in SETTINGS for lev in range(8)]
+        meta = [(s, lev, 0) for s, lev in order] + [(s, lev, 1) for s, lev in reversed(order)]
+        pubs = [(circs[(s, lev)],) for s, lev, _ in meta]
     else:
         shots = MAIN_SHOTS
         est = 2 * 16 * shots * a.ms_per_shot / 1000 + JOB_OVERHEAD_S
@@ -222,19 +228,18 @@ def cmd_analyse(a):
     usage = m.get("usage", {})
     out = dict(job=rec["job"], backend=rec["backend"], charged_seconds=usage.get("qpu_charge_time_seconds"),
                resource_units=usage.get("value"), shots_total=sum(len(v) for v in bits.values()))
+    r = analyse(bits)
+    out["analysis"] = r
+    out["flags"] = flags(r)
     if a.which == "pilot":
-        out["p"] = {f"{s}/{CTX_NAMES[lev]}": [float(x) for x in bits[(s, lev, pa)].mean(axis=0)]
-                    for s, lev, pa in rec["meta"]}
+        out["note"] = "PREVIEW (amendment 2026-12-10): main layout at fewer shots; not scored"
         out["ms_per_shot"] = 1000 * out["charged_seconds"] / out["shots_total"] if out["charged_seconds"] else None
-        quiet = out["p"]["even/quiet"]
+        quiet = [p for i, s in r["sentinel"].items() for p in [s["p"][0]]]
+        out["quiet_by_sentinel"] = {i: s["p"][0] for i, s in r["sentinel"].items()}
         out["stop_rule_passed"] = max(quiet) <= 0.25          # PREDICTIONS_P2A.md: above 25% -> no main run
         if out["ms_per_shot"]:
             # charged seconds include the job's fixed overhead, so this per-shot rate is an overestimate (safe side)
             out["main_estimate_seconds_at_10k"] = 32 * MAIN_SHOTS * out["ms_per_shot"] / 1000 + JOB_OVERHEAD_S
-    else:
-        r = analyse(bits)
-        out["analysis"] = r
-        out["flags"] = flags(r)
     (OUT / f"{a.which}_result.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k != "analysis"}, indent=1, default=str))
 

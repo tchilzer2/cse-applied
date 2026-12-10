@@ -60,6 +60,18 @@ shorter; these last about 26 us, which adds a little). **Hard cap:
   is not working) and that is reported.
 * Total: about **2 minutes** of the 10-minute monthly allowance.
 
+> **Amendment (2026-12-10, 05:40 ET, committed before any Part 2a job was sent).** (1) *The allowance is a rolling
+> 28-day window, not a monthly reset.* IBM's usage API reports a period whose start and end move with the clock
+> (end 19:09Z at 02:12 ET, 21:57Z at 04:59 ET, 22:20Z at 05:22 ET), and all 9.795 RU used so far comes from 22 jobs on
+> 2026-12-03/04. That time returns around 2026-12-31 (6.98 RU) and 2027-01-01 (2.82 RU). Until then 0.205 RU (about
+> 12 charged seconds) remains. (2) *The pilot becomes a preview run* that uses that remainder: the main run's exact
+> layout (2 settings x 8 contexts x 2 passes = 32 circuits), at **700 shots per circuit** (22,400 shots; estimated
+> 9.6 s). It is analysed with the same code as the main run, and the exploratory analyses (EXPLORATORY_P2A.md) run on
+> it, but **it is not scored**: C1–C8 are judged on the main run only. Its detection floor is about 0.4% per round
+> (the main run's: 0.1%). The stop rule now covers all 11 sentinels (every quiet circuit). Its measured cost per shot
+> sets the main run's shot count as before. (3) The main run waits until the window frees. The line is picked again
+> then, as already stated above.
+
 ## Predictions
 | ID | Prediction | Fails if |
 |---|---|---|

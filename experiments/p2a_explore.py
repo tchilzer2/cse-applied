@@ -220,11 +220,12 @@ def main():
     ch = load_chain(ROOT / "data" / "P2A_chain.json")
     shots = 10_000
     model_raw = simulate_raw(ch, shots, 900)
-    raw = simulate_raw(ch, shots, 300) if which == "null" else load_raw(OUT / "raw_main.npz")
+    run = sys.argv[2] if len(sys.argv) > 2 else "main"         # 'data pilot' = the preview run
+    raw = simulate_raw(ch, shots, 300) if which == "null" else load_raw(OUT / f"raw_{run}.npz")
     rep = explore(raw, ch, model_raw)
     rep["summary"] = summary(rep)
     OUT.mkdir(parents=True, exist_ok=True)
-    name = "explore_null.json" if which == "null" else "explore.json"
+    name = "explore_null.json" if which == "null" else ("explore.json" if run == "main" else f"explore_{run}.json")
     (OUT / name).write_text(json.dumps(rep, indent=1, default=str), encoding="utf-8")
     print(json.dumps(rep["summary"], indent=1))
 

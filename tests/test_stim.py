@@ -58,6 +58,14 @@ def test_probe_recovers_a_planted_device(lay3):
     assert abs(z - 0.02) < 4 * se
 
 
+def test_syndrome_calibration_matches_base_when_there_is_no_crosstalk(lay3):
+    """Regression (smoke run, 2026-12-10): S once paired X-type with Z-type detectors and lost its boundary edges."""
+    base = lay3.base.flattened()
+    s = syndrome_calibrated(lay3, base, 500_000, seed=8)
+    ev = evaluate(base, {"B0": matching_for(lay3.base), "S": s}, 200_000, seed=9)
+    assert ev.ler("S") <= ev.ler("B0") * 1.25
+
+
 def test_decoders_run_and_oracle_helps(lay3):
     dev = make_device(lay3, seed=3)
     truth = with_errors(lay3, dev.active(True, True))

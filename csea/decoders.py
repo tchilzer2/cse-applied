@@ -6,15 +6,17 @@ the error model behind the weights:
   B0  calibration only   the base noise model (what isolated gate and readout calibration gives); no crosstalk.
   B1  isolated contexts  + crosstalk measured with each sublayer alone (contexts 01 and 10), combined as if additive.
   P   probe              + crosstalk measured in the real operating context (11): singles and flagged pairs.
-  S   syndrome calib.    edge weights estimated from the error-correction run's own detection-event correlations
-                         (the Remm et al. 2026 / Google 2021 family of methods), with the same shot budget as P.
-  O   oracle             the true device model (an upper bound no real method can exceed on average).
+  S   syndrome calib.    error probabilities estimated from the error-correction run's own detection events
+                         (correlations among up to 6 detectors; Remm et al. 2026 style), same shot budget as P.
+  O   oracle             the true device model: what matching does with perfect knowledge (a practical ceiling;
+                         matching itself is approximate, so a calibrated model can occasionally edge past it).
 
 B1 and P do not know when in the round a feature strikes; they place every measured feature after CX layer 2 (the
 middle of the round). The oracle uses the true times.
 """
 from __future__ import annotations
 
+import itertools
 from dataclasses import dataclass
 
 import numpy as np
@@ -50,73 +52,105 @@ def model_from_probe(res: ProbeResult, contexts: tuple[str, ...]) -> list[Featur
 
 # ---------------------------------------------------------------- syndrome-correlation calibration (S)
 
-def _det_coords(circuit: stim.Circuit) -> np.ndarray:
-    c = circuit.get_detector_coordinates()
-    return np.array([c[i] for i in range(circuit.num_detectors)], dtype=float)
+def _mechanisms(dem: stim.DetectorErrorModel) -> dict[frozenset, tuple[frozenset, str]]:
+    """{detector signature: (observable signature, decomposed target text)} for every error in a decomposed DEM."""
+    out: dict[frozenset, tuple[frozenset, str, float]] = {}
+    for ins in dem.flattened():
+        if ins.type != "error":
+            continue
+        dets, obs, parts = set(), set(), []
+        for t in ins.targets_copy():
+            if t.is_separator():
+                parts.append("^")
+            elif t.is_relative_detector_id():
+                dets ^= {t.val}; parts.append(f"D{t.val}")
+            elif t.is_logical_observable_id():
+                obs ^= {t.val}; parts.append(f"L{t.val}")
+        key = frozenset(dets)
+        p = ins.args_copy()[0]
+        if key and (key not in out or p > out[key][2]):
+            out[key] = (frozenset(obs), " ".join(parts), p)
+    return {k: (v[0], v[1]) for k, v in out.items()}
 
 
-def syndrome_calibrated(lay: Layout, truth: stim.Circuit, shots: int, seed: int,
-                        radius: float = 4.01) -> pymatching.Matching:
-    """Estimate every candidate edge's probability from detection-event correlations of `shots` runs of the true
-    circuit, then build a matching graph with those weights. Candidate edges: the base model's edges plus every
-    detector pair at most `radius` apart in space and one round apart in time. Observable flips of new edges are
-    inferred from the base model's shortest path."""
-    base_dem = lay.base.detector_error_model(decompose_errors=True)
-    base_m = pymatching.Matching.from_detector_error_model(base_dem)
-    nd = truth.num_detectors
+def hypothesis_dem(lay: Layout) -> stim.DetectorErrorModel:
+    """Every error shape the calibration looks for: the base model's errors, plus a phase error on any data qubit and
+    a joint phase error on any pair of data qubits sharing a stabilizer, at any of the four CX layers. (The same
+    hypothesis class the probe uses; no knowledge of which qubits are actually hot.)"""
+    feats = [Feature((n,), 1e-3, "?", L) for n in lay.data for L in range(1, 5)]
+    feats += [Feature(pr, 1e-3, "?", L) for pr in lay.pairs for L in range(1, 5)]
+    return with_errors(lay, feats).detector_error_model(decompose_errors=True)
+
+
+MAX_SIG = 6
+
+
+def syndrome_calibrated(lay: Layout, truth: stim.Circuit, shots: int, seed: int) -> pymatching.Matching:
+    """Calibrate the decoder from the error-correction run's own syndrome statistics (Remm et al. 2026 style).
+
+    For a set E of detectors, sigma_S = <prod_{i in S} (1 - 2 x_i)> = prod over errors e with |e & S| odd of
+    (1 - 2 p_e). Inclusion-exclusion over the subsets S of E isolates the errors whose signature contains E:
+        prod_{e >= E} (1 - 2 p_e) = exp( -2^(1-|E|) * sum_{S subset E} (-1)^|S| log sigma_S ).
+    Working from the largest signatures down and dividing out the already-estimated supersets gives every candidate
+    error's probability. Candidates: the hypothesis DEM's signatures with at most MAX_SIG detectors; larger ones keep
+    their base-model probability. The calibrated DEM keeps the hypothesis decomposition and observables.
+    """
+    mech = _mechanisms(hypothesis_dem(lay))
+    base_mech_p: dict[frozenset, float] = {}
+    for ins in lay.base.detector_error_model(decompose_errors=True).flattened():
+        if ins.type == "error":
+            dets: set = set()
+            for t in ins.targets_copy():
+                if t.is_relative_detector_id():
+                    dets ^= {t.val}
+            base_mech_p[frozenset(dets)] = xor_sum(base_mech_p.get(frozenset(dets), 0.0), ins.args_copy()[0])
+    sigs = sorted((k for k in mech if len(k) <= MAX_SIG), key=lambda k: (-len(k), sorted(k)))
+    subsets: dict[frozenset, int] = {}
+    for E in sigs:
+        el = sorted(E)
+        for r in range(1, len(el) + 1):
+            for S in itertools.combinations(el, r):
+                subsets.setdefault(frozenset(S), len(subsets))
+    sub_list = [np.array(sorted(S)) for S in subsets]
+    counts = np.zeros(len(sub_list))
+    pop = np.array([bin(i).count("1") for i in range(256)], dtype=np.int64)
     sampler = truth.compile_detector_sampler(seed=seed)
-    s1 = np.zeros(nd)
-    s2 = np.zeros((nd, nd))
     done = 0
     while done < shots:
         k = min(200_000, shots - done)
-        x = sampler.sample(k).astype(np.float32)
-        s1 += x.sum(axis=0, dtype=np.float64)
-        s2 += (x.T @ x).astype(np.float64)
+        x = np.packbits(sampler.sample(k), axis=0)          # (bytes, detectors)
+        cols = np.ascontiguousarray(x.T)                    # (detectors, bytes)
+        for idx, S in enumerate(sub_list):
+            v = cols[S[0]].copy()
+            for j in S[1:]:
+                v ^= cols[j]
+            counts[idx] += pop[v].sum()
         done += k
-    mu = s1 / shots
-    second = s2 / shots
-    xy = _det_coords(truth)
-    cand = set()
-    for e in base_m.edges():
-        u, v, _ = e
-        if v is not None:
-            cand.add((min(u, v), max(u, v)))
-    for i in range(nd):
-        dx = np.hypot(xy[:, 0] - xy[i, 0], xy[:, 1] - xy[i, 1])
-        dt = np.abs(xy[:, 2] - xy[i, 2])
-        for j in np.nonzero((dx <= radius) & (dt <= 1))[0]:
-            if j > i:
-                cand.add((i, int(j)))
-    cand = sorted(cand)
-    I = np.array([c[0] for c in cand]); J = np.array([c[1] for c in cand])
-    p_e = pij(mu[I], mu[J], second[I, J])
-    keep = p_e > 1e-6
-    # boundary edges: 1 - 2 mu_i = (1 - 2 p_ib) * prod_j (1 - 2 p_ij)
-    prod = np.ones(nd)
-    for (i, j), p in zip(cand, p_e):
-        if p > 1e-6:
-            prod[i] *= 1 - 2 * p; prod[j] *= 1 - 2 * p
-    p_b = np.clip(0.5 - 0.5 * (1 - 2 * mu) / prod, 0, 0.5)
-    m = pymatching.Matching()
-    n_obs = truth.num_observables
-
-    def obs_of(dets: list[int]) -> set:
-        syn = np.zeros(nd, dtype=np.uint8)
-        syn[dets] = 1
-        pred = base_m.decode(syn)
-        return {k for k in range(n_obs) if pred[k]}
-
-    for (i, j), p, k in zip(cand, p_e, keep):
-        if k:
-            p = min(float(p), 0.49)
-            m.add_edge(i, j, fault_ids=obs_of([i, j]), weight=np.log((1 - p) / p), error_probability=p,
-                       merge_strategy="independent")
-    for i in range(nd):
-        p = min(max(float(p_b[i]), 1e-6), 0.49)      # every detector keeps a boundary edge, so the graph has all nodes
-        m.add_boundary_edge(i, fault_ids=obs_of([i]), weight=np.log((1 - p) / p), error_probability=p,
-                            merge_strategy="independent")
-    return m
+    sigma = 1 - 2 * counts / shots
+    logs = np.log(np.clip(sigma, 1e-12, None))
+    est: dict[frozenset, float] = {}
+    by_det: dict[int, list[frozenset]] = {}
+    for E in sigs:
+        el = sorted(E)
+        tot = 0.0
+        for r in range(1, len(el) + 1):
+            for S in itertools.combinations(el, r):
+                tot += (-1) ** r * logs[subsets[frozenset(S)]]
+        prod_sup = np.exp(-tot / 2 ** (len(el) - 1))
+        for F in by_det.get(el[0], []):
+            if F > E:
+                prod_sup /= 1 - 2 * est[F]
+        p = float(np.clip((1 - prod_sup) / 2, 0.0, 0.49))
+        est[E] = p
+        for d in el:
+            by_det.setdefault(d, []).append(E)
+    lines = []
+    for E, (obs, text) in mech.items():
+        p = est.get(E, base_mech_p.get(E, 0.0))
+        if p > 1e-9:
+            lines.append(f"error({p:.12g}) {text}")
+    dem = stim.DetectorErrorModel("\n".join(lines))
+    return pymatching.Matching.from_detector_error_model(dem)
 
 
 # ---------------------------------------------------------------- evaluation

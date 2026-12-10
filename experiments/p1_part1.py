@@ -17,9 +17,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from csea import plane17  # noqa: E402
-from csea.code import layout, make_device, with_errors  # noqa: E402
+from csea.code import Feature, layout, make_device, with_errors  # noqa: E402
 from csea.contexts import CONTEXTS  # noqa: E402
-from csea.decoders import evaluate, matching_for, model_from_probe, syndrome_calibrated  # noqa: E402
+from csea.decoders import (GUESS_LAYER, evaluate, matching_for, model_from_probe,  # noqa: E402
+                           syndrome_calibrated)
 from csea.probe import (attribute, flags_pair, flags_single, pair_settings, run_probe,  # noqa: E402
                         single_settings, xor_sum)
 
@@ -72,6 +73,16 @@ def run_device(lay, seed, n_probe, n_eval, quiet=False, with_s=True, extra_n=())
             "O": matching_for(truth)}
     if with_s:
         decs["S"] = syndrome_calibrated(lay, truth, res.total_shots, seed + 3000)
+    if not quiet:
+        # Diagnostics added after the smoke run (NOT pre-registered): how much of the gap is the timing guess?
+        #   D_PT = the probe's measured rates placed at each feature's TRUE time (an upper bound for a probe that
+        #          could also tell when in the round a feature strikes); D_OG = the true rates at the GUESSED time.
+        when = {f.qubits: f.layer for f in dev.features}
+        pm = model_from_probe(res, ("11",))
+        decs["D_PT"] = matching_for(with_errors(lay, [Feature(f.qubits, f.prob, "?", when.get(f.qubits, GUESS_LAYER))
+                                                      for f in pm]))
+        decs["D_OG"] = matching_for(with_errors(lay, [Feature(f.qubits, f.prob, "?", GUESS_LAYER)
+                                                      for f in dev.active(True, True)]))
     for n in extra_n:
         r2 = res if n == n_probe else run_probe(lay, dev, n, seed + 1000)
         decs[f"P@{n}"] = matching_for(with_errors(lay, model_from_probe(r2, ("11",))))
@@ -90,6 +101,9 @@ def run_device(lay, seed, n_probe, n_eval, quiet=False, with_s=True, extra_n=())
         rec["gap_closure_S"] = (lb - ev.ler("S")) / (lb - lo) if lb > lo else None
     for n in extra_n:
         rec[f"gap_closure_P@{n}"] = (lb - ev.ler(f"P@{n}")) / (lb - lo) if lb > lo else None
+    for k in ("D_PT", "D_OG"):
+        if k in decs:
+            rec[f"gap_closure_{k}"] = (lb - ev.ler(k)) / (lb - lo) if lb > lo else None
     if not quiet:
         rec.update(score_probe(lay, dev, res))
     return rec
@@ -172,11 +186,18 @@ def main():
     R["E4"] = dict(all_four_contexts_circuits=(lay_s["single_settings"] + lay_s["pair_settings"]) * 4,
                    decoder_only_circuits=(lay_s["single_settings"] + lay_s["pair_settings"]) * 2,
                    shots_per_circuit=n_probe)
+    R["D_timing"] = {k: float(np.median([r[f"gap_closure_{k}"] for r in devs if r.get(f"gap_closure_{k}") is not None]))
+                     for k in ("D_PT", "D_OG")}
     R["seconds"] = time.time() - t0
-    (out / "results.json").write_text(json.dumps(R, indent=1), encoding="utf-8")
+
+    def plain(o):
+        if isinstance(o, np.generic):
+            return o.item()
+        raise TypeError(type(o))
+    (out / "results.json").write_text(json.dumps(R, indent=1, default=plain), encoding="utf-8")
     for k in ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9"]:
         print(k, "PASS" if R[k]["passed"] else "FAIL", {x: y for x, y in R[k].items() if x != "passed"})
-    for k in ["E1", "E2", "E3", "E4"]:
+    for k in ["E1", "E2", "E3", "E4", "D_timing"]:
         if k in R:
             print(k, R[k])
 

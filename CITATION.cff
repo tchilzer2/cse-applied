@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "CSE Applied: putting the Chilzer State Engine to work on real problems. Phase 1, Part 1: crosstalk and the error-correction decoder (simulation)"
+version: "v0.1.0"
+date-released: 2026-12-10
+url: "https://github.com/tchilzer2/cse-applied"
+repository-code: "https://github.com/tchilzer2/cse-applied"
+type: software
+authors:
+  - family-names: "Chilzer"
+    given-names: "Thomas Michael"
+    name-suffix: "Jr."
+license: "PolyForm-Noncommercial-1.0.0"
+keywords:
+  - quantum computing
+  - quantum error correction
+  - surface code
+  - crosstalk
+  - decoder calibration
+  - Chilzer State Engine
+references:
+  - type: software
+    title: "Building Blocks: CQClocks, CQBlocks and CSE (Chilzer State Engine)"
+    doi: 10.5281/zenodo.24908937
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: software
+    title: "Rotational Relationship Lab, part 3: the Chilzer State Engine (Phase 7) and the Chilzer QPU Doctor"
+    doi: 10.5281/zenodo.24847073
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: article
+    title: "Experimentally Informed Decoding of Stabilizer Codes Based on Syndrome Correlations"
+    journal: "Physical Review Research"
+    year: 2026
+    doi: 10.1103/z1ng-wg3k
+    authors:
+      - family-names: "Remm"
+        given-names: "Ants"

@@ -17,12 +17,12 @@ Everyone who helps this work is credited by name. This file is where that credit
 | **Thomas Michael Chilzer Jr.** (author) | The engine, its shaping law and the CQBlocks and CQClocks searched; the choice to do Part 1b in simulation before using IBM time; every decision on what to test, publish and license; review |
 | **Claude** (Anthropic, Claude Opus 5.5), AI contributor | The timing-resolved design (round stopped after each CX layer), the engine search that found the polarity-coded 3-bit shapers, the pre-registered predictions, the code, the post-hoc distance-3 diagnostic and the documents, directed and reviewed by the author |
 
-## Phase 1, Part 2a (prepared)
+## Phase 1, Part 2a (preview run and follow-up Z done; main run pending)
 
 | Who | What |
 |---|---|
-| **Thomas Michael Chilzer Jr.** (author) | The decision to take the work to IBM hardware, the processor-time budget, the request for a full audit before any run, and the go / no-go on the run |
-| **Claude** (Anthropic, Claude Opus 5.5), AI contributor | The 2 x 2 x 2 chip design (left gate, right gate, mid-circuit measurement), the circuits, the chain choice from live calibration, the rehearsal on a simulated copy of the chip, the cost check from the author's past jobs, the pre-registered predictions, and the audit that found and corrected the Part 1b engine-search wording |
+| **Thomas Michael Chilzer Jr.** (author) | The decision to take the work to IBM hardware, the processor-time budget, the request for a full audit before any run, and the go / no-go on the run; the decision to spend the window's last chip time on a calculated test, and the request to look in the results for anything not predicted |
+| **Claude** (Anthropic, Claude Opus 5.5), AI contributor | The 2 x 2 x 2 chip design (left gate, right gate, mid-circuit measurement), the circuits, the chain choice from live calibration, the rehearsal on a simulated copy of the chip, the cost check from the author's past jobs, the pre-registered predictions, and the audit that found and corrected the Part 1b engine-search wording; the exploratory analyses X1-X5 with their null and positive-control checks, the finding that IBM's allowance is a rolling window, the preview-run design, the follow-up of the helper-state lead, follow-up Z (design, simulated check, predictions, analysis) and the plan for the next runs |
 
 The prior work this builds on is cited in the README: Stim (Gidney), PyMatching (Higgott and Gidney),
 syndrome-correlation calibration (Spitz et al.; Google Quantum AI; Remm et al.), and spectator-qubit crosstalk

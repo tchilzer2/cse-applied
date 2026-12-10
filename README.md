@@ -12,7 +12,7 @@ result reported, whichever way it goes.*
 
 | Phase | Problem | Status |
 |---|---|---|
-| **1** | **Crosstalk and the error-correction decoder.** Quantum computers protect information with error correction; a *decoder* reads the checks and works out what went wrong. It needs an accurate picture of the hardware's errors, and crosstalk (errors caused by neighbouring gates, some only when two gate groups run at once, some striking two qubits together) spoils that picture. | Part 1 (simulation): **done**, 7 of 9. Part 1b (timing, simulation): **done**, 7 of 7. Part 2a (the probe on an IBM chip): **prepared**, predictions committed ([PREDICTIONS_P2A.md](PREDICTIONS_P2A.md)), run pending the author's go |
+| **1** | **Crosstalk and the error-correction decoder.** Quantum computers protect information with error correction; a *decoder* reads the checks and works out what went wrong. It needs an accurate picture of the hardware's errors, and crosstalk (errors caused by neighbouring gates, some only when two gate groups run at once, some striking two qubits together) spoils that picture. | Part 1 (simulation): **done**, 7 of 9. Part 1b (timing, simulation): **done**, 7 of 7. Part 2a (the probe on an IBM chip): **preview run and a follow-up done on ibm_kingston** (not scored; leads found, see below); the scored main run waits for IBM time ([NEXT_RUNS.md](NEXT_RUNS.md)) |
 
 ---
 
@@ -80,6 +80,35 @@ chosen and gated (64 of 64 write patterns).
   small margins). At distance 3, the decoder was worse than plain on 2 of 10 devices. A post-hoc diagnostic traced
   this to how tiny extra pair mechanisms enter the matching graph; it affects the *true* model the same way, and a
   simple rule removes it.
+
+## Phase 1, Part 2a on a real chip: first look (2026-12-10)
+
+**What it is.** The sentinel probe on a line of 21 qubits of IBM's Heron chip **ibm_kingston**: 11 data qubits and 10
+helpers between them, like a repetition code. Alternate data qubits are idle sentinels; the others are active. The
+8 contexts of a 2 x 2 x 2 design are: the gate on the sentinel's left, the gate on its right, and mid-circuit
+measurement of the helpers. They are labelled by the same 8-tick engine as Part 1b. The predictions for the scored
+main run were committed before any job ([PREDICTIONS_P2A.md](PREDICTIONS_P2A.md)). So were the exploratory analyses
+([EXPLORATORY_P2A.md](EXPLORATORY_P2A.md)) and every change to the plan.
+
+**What has run so far** (the last of IBM's free time in the current window, 13 s of chip time in all):
+
+* **A preview run** (the main run's exact layout at 700 instead of 10,000 shots; not scored). The probe works on the
+  chip: quiet readings of 3–13% on all 11 sentinels, in line with IBM's calibration. No crosstalk was flagged; at
+  this size the run can only rule out effects above about 0.4% per round (the main run: 0.1%).
+* **A lead nobody predicted.** In the helpers' own mid-circuit readings, a helper that **changes state partway
+  through** comes with more flips on the neighbouring sentinel: 12–16% against 6.6% (pooled over all 20 pairs; up to
+  29% on the strongest). A helper that stays in |1> for the whole circuit has no effect (6.5%), because the sentinel's
+  echo cancels it. The helpers' readings also showed about 2.5 times the event rate their calibration predicts.
+* **A direct test of the simplest explanation** (follow-up Z: helpers put in |1> on purpose, with predictions made
+  first). The echo control passed on 20 of 20 pairs, and the replication failed. The static coupling between
+  neighbours is small (median 4 kHz, below 11.5 kHz on every pair), far too weak to explain the preview's effect. So
+  the effect, if the main run confirms it, is tied to the **mid-circuit measurements themselves**. It matters for
+  error correction: an ancilla measured without reset that changes state can leave a phase error on its neighbour,
+  and the ancilla's own readings show when. Qubit 53 behaved oddly and is noted.
+
+These are leads, not results. The scored main run (about 2 minutes of chip time) tests them (L1–L3) and scores C1–C8
+when IBM's rolling window frees ([NEXT_RUNS.md](NEXT_RUNS.md)).
+
 ## What does what
 
 | Piece | Role in Part 1 | From |
@@ -110,6 +139,8 @@ python experiments/p1b_engine.py --cqblocks PATH --scan   # the engine search (n
 * `csea/probe.py` - sentinel settings, simulated readings, estimates, flags, cause attribution
 * `csea/decoders.py` - decoders B0, B1, P, S, O and the paired evaluation
 * `csea/chip.py`, `experiments/p2a_chip.py` - Part 2a: the 21-qubit chip probe (circuits, rehearsal on a simulated copy of the chip, analysis; IBM steps run only with `--submit`)
+* `experiments/p2a_explore.py`, `p2a_explore_power.py` - the exploratory analyses X1-X5 and their positive controls; `p2a_leads.py` - leads L1-L3; `p2a_preview_x2*.py` - the follow-up of X2 on the preview
+* `experiments/p2a_zz.py`, `p2a_zz_score.py` - follow-up Z (static coupling); `p2a_charts.py`; `results/p2a/` - every job's record, result and every shot (`raw_*.npz`)
 * `csea/timing.py` - Part 1b: the 8 contexts, their engine labels, the timing-resolved probe and decoder model
 * `experiments/p1_part1.py` - the scored run; `results/p1_part1/` - its output; `charts/` - figures
 * `experiments/p1b.py`, `p1b_engine.py`, `p1b_diag_d3.py` - Part 1b scored run, engine search, post-hoc diagnostic; `results/p1b/`

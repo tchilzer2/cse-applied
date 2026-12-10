@@ -94,3 +94,22 @@ Predictions (made before the job):
 * **Z3 (map, no pass/fail).** ζ for all 20 pairs, with which pairs are above 5 kHz.
 If Z2 fails while Z1 holds, the preview's X2 signal is not a static coupling: it may be measurement-specific (the
 helper's state during its own readout), which the main run's M contexts would then have to settle.
+
+### Follow-up Z results (job dcdiestorb1c738sgn4g, ibm_kingston; charged 4 s, 0.057 RU)
+* **Z1 passed:** full vs none, |z| < 4 on 20 of 20 pairs (largest |z| 3.4). The echo cancels a helper held in |1>.
+* **Z2 failed:** half vs none, z = 1.70, −0.18, 0.87 and 1.10 on the 4 pairs the preview singled out (3 of 4 needed
+  z ≥ 3).
+* **Z3, the map:** the static coupling is small on every pair, with a median estimate of ζ = 4.3 kHz (largest 8.9 kHz)
+  and **95% upper limits below 11.5 kHz on all 20 pairs** (median 7.6 kHz). Pooled over pairs, half mode is
+  slightly above none (z = 5.0, an overstatement because the baselines are shared), and full is not (z = −1.6).
+  `results/p2a/zz_result.json`, every shot in `raw_zz.npz`, scored by `experiments/p2a_zz_score.py`.
+* **Also seen:** helper 6 (qubit 53) still reads 1 in 17–24% of shots after being flipped to |1> and back, while the
+  other helpers read 3–9% (T1 over 19 µs plus readout). Qubit 53 was in one of the preview's four strongest pairs.
+
+**What this means, per the rule written above:** a static ZZ coupling of a few kHz exists and the echo cancels it.
+It is far too weak to explain the preview's 17–29% sentinel flips after a helper changed state mid-circuit. That
+effect, if the main run confirms it (L1), is tied to the measurements themselves. Candidates for a later test are a
+helper leaking to |2> during its readout (which shifts its neighbours far more strongly) and the readout acting
+differently on a helper in |1>. Its practical meaning stays the same either way: in circuits that measure ancillas
+mid-circuit without reset, an ancilla that changes state can leave a phase error on the neighbouring data qubit,
+and the ancilla's own readings show when.

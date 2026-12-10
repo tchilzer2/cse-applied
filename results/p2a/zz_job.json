@@ -1,0 +1,81 @@
+{
+ "job": "dcdiestorb1c738sgn4g",
+ "backend": "ibm_kingston",
+ "chain": [
+  57,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  59,
+  55,
+  54,
+  53,
+  39,
+  33,
+  34,
+  35,
+  19,
+  15,
+  14
+ ],
+ "shots": 600,
+ "circuits": [
+  [
+   "even",
+   "left",
+   "half"
+  ],
+  [
+   "even",
+   "left",
+   "full"
+  ],
+  [
+   "even",
+   "right",
+   "half"
+  ],
+  [
+   "even",
+   "right",
+   "full"
+  ],
+  [
+   "odd",
+   "left",
+   "half"
+  ],
+  [
+   "odd",
+   "left",
+   "full"
+  ],
+  [
+   "odd",
+   "right",
+   "half"
+  ],
+  [
+   "odd",
+   "right",
+   "full"
+  ],
+  [
+   "even",
+   "-",
+   "none"
+  ],
+  [
+   "odd",
+   "-",
+   "none"
+  ]
+ ],
+ "submitted": "2026-12-10T05:30:30"
+}

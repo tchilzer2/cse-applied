@@ -36,4 +36,4 @@ for s in ("even", "odd"):
                                 z=round(float((p1 - p0) / se), 2) if n1 else None, by_abs_imbalance=rows)
 for k, v in out.items():
     print(k, {kk: vv for kk, vv in v.items() if kk != "by_abs_imbalance"})
-json.dump(out, open(r"C:\Users\TC\AppData\Local\Temp\claude\s\438469386081\scratchpad\zz_cond.json", "w"), indent=1)
+json.dump(out, open(r"C:\Users\TC\research-publish\cse-applied\results\p2a\preview_x2_pairs.json", "w"), indent=1)

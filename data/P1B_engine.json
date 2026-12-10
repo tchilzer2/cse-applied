@@ -1,0 +1,575 @@
+{
+ "engine": "H5 + CQB-020 + CQC-0734",
+ "host": "H5",
+ "host_parts": [
+  "inner_7_97_17",
+  "triple_17_19_97",
+  "quad_17_19_97_193",
+  "pair_7_19",
+  "inner5_17_19_61_97_181"
+ ],
+ "pieces": [
+  "CQB-020",
+  "CQC-0734"
+ ],
+ "L": 181440,
+ "half_period": 90720,
+ "X0": 25937,
+ "carriers": [
+  "quad_17_19_97_193",
+  "CQB-020",
+  "CQC-0734"
+ ],
+ "written": [
+  "inner_7_97_17",
+  "triple_17_19_97",
+  "pair_7_19",
+  "inner5_17_19_61_97_181",
+  "CQB-020",
+  "CQC-0734"
+ ],
+ "coding": "polarity",
+ "time_bits": [
+  {
+   "input_bit": 0,
+   "part": "CQB-020",
+   "delta": 10080,
+   "step": 10080,
+   "input1_means": "written"
+  },
+  {
+   "input_bit": 1,
+   "part": "inner5_17_19_61_97_181",
+   "delta": 72576,
+   "step": 18144,
+   "input1_means": "not written"
+  },
+  {
+   "input_bit": 2,
+   "part": "CQC-0734",
+   "delta": 38880,
+   "step": 38880,
+   "input1_means": "written"
+  }
+ ],
+ "levels": [
+  {
+   "level": 0,
+   "bits": "000",
+   "writes": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "tick": 7793,
+   "tick_half": 98513,
+   "pattern": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "control1_tick": 98513
+  },
+  {
+   "level": 1,
+   "bits": "001",
+   "writes": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "tick": 17873,
+   "tick_half": 108593,
+   "pattern": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "control1_tick": 108593
+  },
+  {
+   "level": 2,
+   "bits": "010",
+   "writes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tick": 25937,
+   "tick_half": 116657,
+   "pattern": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "control1_tick": 116657
+  },
+  {
+   "level": 3,
+   "bits": "011",
+   "writes": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "tick": 36017,
+   "tick_half": 126737,
+   "pattern": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "control1_tick": 126737
+  },
+  {
+   "level": 4,
+   "bits": "100",
+   "writes": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "tick": 46673,
+   "tick_half": 137393,
+   "pattern": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "control1_tick": 137393
+  },
+  {
+   "level": 5,
+   "bits": "101",
+   "writes": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "tick": 56753,
+   "tick_half": 147473,
+   "pattern": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "control1_tick": 147473
+  },
+  {
+   "level": 6,
+   "bits": "110",
+   "writes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "tick": 64817,
+   "tick_half": 155537,
+   "pattern": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "control1_tick": 155537
+  },
+  {
+   "level": 7,
+   "bits": "111",
+   "writes": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "tick": 74897,
+   "tick_half": 165617,
+   "pattern": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "control1_tick": 165617
+  }
+ ],
+ "ticks": [
+  7793,
+  17873,
+  25937,
+  36017,
+  46673,
+  56753,
+  64817,
+  74897
+ ],
+ "steps": [
+  10080,
+  18144,
+  38880
+ ],
+ "gate": {
+  "patterns": 64,
+  "write_bits": 6,
+  "complete": true,
+  "all_two_state": true,
+  "agree": true,
+  "note": "built construct (direct addressing) vs engine prediction: ticks, offsets, every part's state and class words, for every write pattern and both Auxiliary Control phases"
+ },
+ "pieces_planes": {
+  "CQB-020": [
+   [
+    17,
+    0
+   ],
+   [
+    19,
+    0
+   ],
+   [
+    97,
+    0
+   ],
+   [
+    193,
+    0
+   ],
+   [
+    17,
+    5
+   ],
+   [
+    19,
+    11
+   ],
+   [
+    97,
+    5
+   ],
+   [
+    109,
+    101
+   ],
+   [
+    1297,
+    301
+   ],
+   [
+    17,
+    5
+   ],
+   [
+    19,
+    11
+   ],
+   [
+    97,
+    5
+   ],
+   [
+    109,
+    101
+   ],
+   [
+    1297,
+    301
+   ],
+   [
+    17,
+    5
+   ],
+   [
+    19,
+    11
+   ],
+   [
+    109,
+    101
+   ],
+   [
+    433,
+    301
+   ],
+   [
+    1297,
+    301
+   ]
+  ],
+  "CQC-0734": [
+   [
+    7,
+    0
+   ],
+   [
+    97,
+    0
+   ],
+   [
+    17,
+    8
+   ],
+   [
+    17,
+    0
+   ],
+   [
+    29,
+    20
+   ],
+   [
+    97,
+    48
+   ],
+   [
+    193,
+    56
+   ],
+   [
+    337,
+    8
+   ]
+  ]
+ },
+ "search": {
+  "H5": {
+   "engines": 2418900,
+   "three_or_more_time_bits": 2718,
+   "plain_shapers": 0,
+   "polarity_shapers": 165,
+   "examples": [
+    {
+     "pieces": [
+      "CQB-020",
+      "CQC-0734"
+     ],
+     "L": 181440,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      10080,
+      18144,
+      28224,
+      38880,
+      48960,
+      57024,
+      67104
+     ]
+    },
+    {
+     "pieces": [
+      "CQB-020",
+      "CQC-0862"
+     ],
+     "L": 1995840,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      155520,
+      199584,
+      355104,
+      554400,
+      709920,
+      753984,
+      909504
+     ]
+    },
+    {
+     "pieces": [
+      "CQB-020",
+      "CQC-1217"
+     ],
+     "L": 1995840,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      155520,
+      199584,
+      355104,
+      554400,
+      709920,
+      753984,
+      909504
+     ]
+    },
+    {
+     "pieces": [
+      "CQB-182",
+      "CQC-0862"
+     ],
+     "L": 1995840,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      90720,
+      199584,
+      290304,
+      443520,
+      534240,
+      643104,
+      733824
+     ]
+    },
+    {
+     "pieces": [
+      "CQB-182",
+      "CQC-1217"
+     ],
+     "L": 1995840,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      90720,
+      199584,
+      290304,
+      443520,
+      534240,
+      643104,
+      733824
+     ]
+    },
+    {
+     "pieces": [
+      "CQC-0016",
+      "CQC-0862"
+     ],
+     "L": 1995840,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      90720,
+      199584,
+      290304,
+      443520,
+      534240,
+      643104,
+      733824
+     ]
+    },
+    {
+     "pieces": [
+      "CQC-0016",
+      "CQC-1217"
+     ],
+     "L": 1995840,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      90720,
+      199584,
+      290304,
+      443520,
+      534240,
+      643104,
+      733824
+     ]
+    },
+    {
+     "pieces": [
+      "CQC-0029",
+      "CQC-0862"
+     ],
+     "L": 1995840,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      90720,
+      199584,
+      290304,
+      443520,
+      534240,
+      643104,
+      733824
+     ]
+    },
+    {
+     "pieces": [
+      "CQC-0029",
+      "CQC-1217"
+     ],
+     "L": 1995840,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      90720,
+      199584,
+      290304,
+      443520,
+      534240,
+      643104,
+      733824
+     ]
+    },
+    {
+     "pieces": [
+      "CQC-0092",
+      "CQC-0862"
+     ],
+     "L": 1995840,
+     "kind": "polarity",
+     "offsets": [
+      0,
+      90720,
+      199584,
+      290304,
+      443520,
+      534240,
+      643104,
+      733824
+     ]
+    }
+   ]
+  },
+  "H7x": {
+   "engines": 2418900,
+   "three_or_more_time_bits": 0,
+   "plain_shapers": 0,
+   "polarity_shapers": 0,
+   "examples": []
+  }
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "X2 q=0.0005 per helper 1-reading on d4": [],
+ "X2 q=0.002 per unit imbalance on d4": [],
+ "X2 q=0.001 per helper 1-reading on d4": [],
+ "X2 q=0.004 per unit imbalance on d4": [],
+ "X2 q=0.002 per helper 1-reading on d4": [
+  [
+   "even",
+   "pooled",
+   4,
+   5.8
+  ]
+ ],
+ "X2 q=0.008 per unit imbalance on d4": [
+  [
+   "even",
+   "M",
+   4,
+   4.0
+  ],
+  [
+   "even",
+   "pooled",
+   4,
+   6.4
+  ]
+ ],
+ "X3 q=0.0005 joint flip d0+d8": {
+  "far_hits": 0,
+  "other_hits": 0,
+  "burst_hits": 0
+ },
+ "X3 q=0.001 joint flip d0+d8": {
+  "far_hits": 1,
+  "other_hits": 0,
+  "burst_hits": 0
+ },
+ "X3 q=0.002 joint flip d0+d8": {
+  "far_hits": 5,
+  "other_hits": 0,
+  "burst_hits": 0
+ },
+ "X1 helper 3 readout flip growing 0.0002/round": {
+  "trend_hits": [],
+  "rate_hits": [
+   [
+    "even",
+    "AM",
+    3
+   ],
+   [
+    "odd",
+    "AM",
+    3
+   ],
+   [
+    "odd",
+    "BM",
+    3
+   ]
+  ]
+ },
+ "X1 helper 3 readout flip growing 0.0005/round": {
+  "trend_hits": [
+   [
+    "even",
+    "M",
+    3
+   ],
+   [
+    "even",
+    "AM",
+    3
+   ],
+   [
+    "even",
+    "BM",
+    3
+   ],
+   [
+    "odd",
+    "M",
+    3
+   ],
+   [
+    "odd",
+    "AM",
+    3
+   ]
+  ],
+  "rate_hits": [
+   [
+    "even",
+    "M",
+    3
+   ],
+   [
+    "even",
+    "AM",
+    3
+   ],
+   [
+    "even",
+    "BM",
+    3
+   ],
+   [
+    "even",
+    "ABM",
+    3
+   ],
+   [
+    "odd",
+    "M",
+    3
+   ],
+   [
+    "odd",
+    "AM",
+    3
+   ],
+   [
+    "odd",
+    "BM",
+    3
+   ],
+   [
+    "odd",
+    "ABM",
+    3
+   ]
+  ]
+ },
+ "X1 helper 3 readout flip growing 0.001/round": {
+  "trend_hits": [
+   [
+    "even",
+    "M",
+    3
+   ],
+   [
+    "even",
+    "AM",
+    3
+   ],
+   [
+    "even",
+    "BM",
+    3
+   ],
+   [
+    "even",
+    "ABM",
+    3
+   ],
+   [
+    "odd",
+    "M",
+    3
+   ],
+   [
+    "odd",
+    "AM",
+    3
+   ],
+   [
+    "odd",
+    "BM",
+    3
+   ],
+   [
+    "odd",
+    "ABM",
+    3
+   ]
+  ],
+  "rate_hits": [
+   [
+    "even",
+    "M",
+    3
+   ],
+   [
+    "even",
+    "AM",
+    3
+   ],
+   [
+    "even",
+    "BM",
+    3
+   ],
+   [
+    "even",
+    "ABM",
+    3
+   ],
+   [
+    "odd",
+    "M",
+    3
+   ],
+   [
+    "odd",
+    "AM",
+    3
+   ],
+   [
+    "odd",
+    "BM",
+    3
+   ],
+   [
+    "odd",
+    "ABM",
+    3
+   ]
+  ]
+ }
+}

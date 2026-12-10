@@ -211,10 +211,14 @@ def cmd_analyse(a):
     job = svc.job(rec["job"])
     res = job.result()
     m = job.metrics()
-    bits = {}
+    bits, raw = {}, {}
     for (s, lev, pa), pub in zip(rec["meta"], res):
         arr = pub.data.sen.to_bool_array(order="little")      # column k = sentinel k
         bits[(s, lev, pa)] = arr
+        raw[f"{s}_{lev}_{pa}_sen"] = arr
+        raw[f"{s}_{lev}_{pa}_mid"] = pub.data.mid.to_bool_array(order="little")   # column r*10 + j: round r, helper j
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(OUT / f"raw_{a.which}.npz", **raw)    # every shot, for re-analysis without IBM
     usage = m.get("usage", {})
     out = dict(job=rec["job"], backend=rec["backend"], charged_seconds=usage.get("qpu_charge_time_seconds"),
                resource_units=usage.get("value"), shots_total=sum(len(v) for v in bits.values()))

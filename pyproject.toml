@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cse-applied"
+version = "0.1.0"
+description = "CSE Applied: putting the Chilzer State Engine to work on real quantum-computing problems. Phase 1: crosstalk-aware error-correction decoding."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE.md" }
+authors = [{ name = "Thomas Michael Chilzer Jr." }]
+dependencies = ["numpy", "scipy", "matplotlib", "qiskit>=1.3", "stim>=1.14", "pymatching>=2.2"]
+classifiers = ["License :: Other/Proprietary License", "Topic :: Scientific/Engineering :: Physics",
+               "Programming Language :: Python :: 3"]
+
+[project.urls]
+Source = "https://github.com/tchilzer2/cse-applied"
+
+[tool.setuptools]
+packages = ["csea"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,240 @@
+{
+ "id": "CQB-004",
+ "title": "shaper \u00b7 time shifter in H5 \u00b7 silent store in H96 \u00b7 silent store in H7x \u00b7 capstone",
+ "stratum": "shaper|time/silent/silent|capstone",
+ "pool_index": 8322,
+ "clocks": [
+  {
+   "id": "CQC-0332",
+   "parts": [
+    "inner6_19_29_109_113_337_433",
+    "inner_7_97_17"
+   ],
+   "n_planes": 9,
+   "L": 6048
+  },
+  {
+   "id": "CQC-1332",
+   "parts": [
+    "inner6_19_29_109_113_379_433",
+    "inner_7_97_17"
+   ],
+   "n_planes": 9,
+   "L": 6048
+  }
+ ],
+ "n_planes": 18,
+ "distinct_primes": 10,
+ "L": 6048,
+ "v2_L": 5,
+ "ticks": [
+  1457,
+  4481
+ ],
+ "flip_primes": [
+  97
+ ],
+ "parity_readout": 2464,
+ "capstone": true,
+ "pair_7_19": false,
+ "inner": {
+  "carriers": [
+   "CQC-0332",
+   "CQC-1332"
+  ],
+  "written": [
+   "CQC-1332"
+  ],
+  "time": [],
+  "deltas": {
+   "CQC-1332": 0
+  }
+ },
+ "hosts": {
+  "H5": {
+   "L": 60480,
+   "n_written": 5,
+   "lock_states_built": 2,
+   "role": "pinned",
+   "takes_carrier": false,
+   "first_carrier": false,
+   "delta": 2880,
+   "delta_frac": 0.09523809523809523,
+   "time_carrying": true,
+   "bits_added": 1,
+   "parity_change": 0,
+   "host_time_parts_before": [
+    4
+   ],
+   "host_time_parts_after": [
+    4
+   ],
+   "host_deltas_changed": [],
+   "shaping_increasing": true,
+   "shaping_ticks": [
+    1457,
+    4337,
+    13553,
+    16433
+   ],
+   "time_bits": 2,
+   "L_growth": 21,
+   "v2_block": 5,
+   "v2_host": 6,
+   "role_class": "time"
+  },
+  "H96": {
+   "L": 1019315404800,
+   "n_written": 9,
+   "lock_states_built": 2,
+   "role": "pinned",
+   "takes_carrier": false,
+   "first_carrier": false,
+   "delta": 0,
+   "delta_frac": 0.0,
+   "time_carrying": false,
+   "bits_added": 1,
+   "parity_change": 0,
+   "host_time_parts_before": [],
+   "host_time_parts_after": [],
+   "host_deltas_changed": [],
+   "shaping_increasing": null,
+   "shaping_ticks": [
+    198718517537
+   ],
+   "time_bits": 0,
+   "L_growth": 1,
+   "v2_block": 5,
+   "v2_host": 14,
+   "role_class": "silent"
+  },
+  "H7x": {
+   "L": 113762880,
+   "n_written": 5,
+   "lock_states_built": 2,
+   "role": "pinned",
+   "takes_carrier": false,
+   "first_carrier": false,
+   "delta": 0,
+   "delta_frac": 0.0,
+   "time_carrying": false,
+   "bits_added": 1,
+   "parity_change": 0,
+   "host_time_parts_before": [
+    3,
+    4
+   ],
+   "host_time_parts_after": [
+    4
+   ],
+   "host_deltas_changed": [
+    3
+   ],
+   "shaping_increasing": null,
+   "shaping_ticks": [
+    43837728,
+    41297568
+   ],
+   "time_bits": 1,
+   "L_growth": 1,
+   "v2_block": 5,
+   "v2_host": 6,
+   "role_class": "silent"
+  }
+ },
+ "gate": {
+  "clocks": true,
+  "clocks_two_state": true,
+  "flatten": true,
+  "flip_words": true,
+  "internal_writes": true,
+  "brute_force": true,
+  "H5": true,
+  "H96": true,
+  "H7x": true
+ },
+ "planes": [
+  [
+   19,
+   0
+  ],
+  [
+   29,
+   0
+  ],
+  [
+   109,
+   0
+  ],
+  [
+   113,
+   72
+  ],
+  [
+   337,
+   296
+  ],
+  [
+   433,
+   200
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   97,
+   0
+  ],
+  [
+   17,
+   8
+  ],
+  [
+   19,
+   0
+  ],
+  [
+   29,
+   0
+  ],
+  [
+   109,
+   0
+  ],
+  [
+   113,
+   72
+  ],
+  [
+   379,
+   0
+  ],
+  [
+   433,
+   200
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   97,
+   0
+  ],
+  [
+   17,
+   8
+  ]
+ ],
+ "class_words": [
+  "000011101000001101",
+  "000011111000001111"
+ ],
+ "quantum": {
+  "n_data": 13,
+  "marked": 3,
+  "a": 0.0003662109375,
+  "qubits": 29
+ }
+}

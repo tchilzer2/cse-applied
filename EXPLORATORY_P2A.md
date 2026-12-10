@@ -52,3 +52,45 @@ model instead of with zero. Both changes were made before any hardware data exis
 
 So these analyses can see effects of a few tenths of a percent. Below that, they give an upper limit, as the scored
 analysis does.
+
+## The preview run (2026-12-10, job dcdic4dorb1c738sgjsg, ibm_kingston; not scored)
+32 circuits × 700 shots, charged 9 s (0.136 RU; 0.40 ms per shot including the job's overhead). Stop rule passed
+(quiet 3.1%–13.1% on all 11 sentinels; chip/model ratio median 1.14). No channel flagged on any sentinel; locality
+0 of 72 and drift 0 of 88 cells at |z| ≥ 4; the 77 channel z-scores have mean 0.17 and SD 1.09 (noise-like).
+Exploratory: **X1** helper events at about 2.5× the calibrated model's rate (M context 2.0% against 0.79% per round);
+**X2** 9 hits, where 0.007 were expected by chance; X3 none; X4 median ratio 1.12.
+
+**Follow-up of X2 (written after seeing the preview, so it is a lead, not a result).** In the M-only context (no
+gates), a sentinel flips more when a neighbouring helper read 1 for unequal numbers of rounds before and after the
+sentinel's echo. Pooled over all 20 sentinel–helper pairs: 6.6% when the helper never read 1; **6.5% ± 2.1 when it
+read 1 in all 10 rounds** (equal time on both sides of the echo, so a static coupling cancels); 12.1% ± 0.8 at
+|imbalance| 1–2; 15.7% ± 2.1 at 3–5. On the 4 strongest pairs (qubits 74–73, 39–53, 70–69, 70–71), it reaches 29%.
+This is the signature of a ZZ-type coupling between the sentinel and a helper left in |1> by a mid-circuit measurement
+without reset. A shared "bad shot" would also raise the all-10-rounds group.
+
+## Leads, written before the main run (to be checked on the main run's data; still exploratory)
+* **L1.** The X2 effect replicates in the M-only context, pooled over all pairs (z ≥ 4), with the all-10-rounds
+  group not raised (within 2 SE of the never-1 group).
+* **L2.** In the preview, the single-factor channels A, B and M lean positive and the two-factor channels negative
+  (pooled z about +2.6, +1.9, +2.5 for A, B, M; −2.2 for AB). That is the Möbius signature of an effect that is
+  present when any operation runs, without adding up. One candidate is the same coupling, through helpers put in |1>
+  by any gate or measurement. The main run (14× the shots) tells whether it is real: pooled |z| ≥ 4 on A, B and M.
+* **L3.** Helper events stay at about 2–3× the calibrated model's rate (X1).
+
+## Follow-up Z: a direct test of the coupling (the rest of the cycle's time, about 0.07 RU)
+`experiments/p2a_zz.py`. No gates and no mid-circuit measurement: each sentinel has the probe's |+>, echo and
+X-basis read (2 × 9.6 µs). The helpers on one side of every sentinel are put in |1> by an X at the start, and either
+flipped back at the echo (**half**: a coupling ζ gives extra flips sin²(πζT/2)) or left there (**full**: the echo
+cancels a static coupling). A third case flips **none**. That is 2 settings × 2 sides × (half, full) + 2 × none =
+10 circuits × 600 shots (estimated about 4 s). Every one of the 20 sentinel–helper pairs is measured, with left and
+right separated. Simulated check: ideal readings all 0; a planted 20 kHz coupling was read back as 20.2 kHz in
+half and was absent in full (`results/p2a/zz_check.json`). Readable without ambiguity up to 26 kHz; about 5 kHz is
+the smallest visible.
+
+Predictions (made before the job):
+* **Z1 (control).** full vs none: |z| < 4 for at least 19 of 20 pairs (the echo cancels).
+* **Z2 (replication).** half vs none: z ≥ 3 on at least 3 of the 4 pairs the preview singled out (even d4–helper 3,
+  odd d7–helper 6, even d2–helpers 1 and 2).
+* **Z3 (map, no pass/fail).** ζ for all 20 pairs, with which pairs are above 5 kHz.
+If Z2 fails while Z1 holds, the preview's X2 signal is not a static coupling: it may be measurement-specific (the
+helper's state during its own readout), which the main run's M contexts would then have to settle.

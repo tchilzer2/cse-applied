@@ -7,6 +7,9 @@
 honestly whether they help: predictions written down first, strong existing methods as the comparison, and every
 result reported, whichever way it goes.*
 
+**DOI** [10.5281/zenodo.25067203](https://doi.org/10.5281/zenodo.25067203) (all versions; v0.1.0:
+10.5281/zenodo.25067204) · **Page** https://quantum.chilzer.com/applied · **Code** https://github.com/tchilzer2/cse-applied
+
 | Phase | Problem | Status |
 |---|---|---|
 | **1** | **Crosstalk and the error-correction decoder.** Quantum computers protect information with error correction; a *decoder* reads the checks and works out what went wrong. It needs an accurate picture of the hardware's errors, and crosstalk (errors caused by neighbouring gates, some only when two gate groups run at once, some striking two qubits together) spoils that picture. | Part 1 (simulation): **done** (this release). Part 2 (IBM hardware): planned |

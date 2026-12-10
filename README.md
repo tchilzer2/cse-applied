@@ -12,7 +12,7 @@ result reported, whichever way it goes.*
 
 | Phase | Problem | Status |
 |---|---|---|
-| **1** | **Crosstalk and the error-correction decoder.** Quantum computers protect information with error correction; a *decoder* reads the checks and works out what went wrong. It needs an accurate picture of the hardware's errors, and crosstalk (errors caused by neighbouring gates, some only when two gate groups run at once, some striking two qubits together) spoils that picture. | Part 1 (simulation): **done**, 7 of 9. Part 1b (timing, simulation): **done**, 7 of 7 (this release). Part 2 (IBM hardware): planned |
+| **1** | **Crosstalk and the error-correction decoder.** Quantum computers protect information with error correction; a *decoder* reads the checks and works out what went wrong. It needs an accurate picture of the hardware's errors, and crosstalk (errors caused by neighbouring gates, some only when two gate groups run at once, some striking two qubits together) spoils that picture. | Part 1 (simulation): **done**, 7 of 9. Part 1b (timing, simulation): **done**, 7 of 7. Part 2a (the probe on an IBM chip): **prepared**, predictions committed ([PREDICTIONS_P2A.md](PREDICTIONS_P2A.md)), run pending the author's go |
 
 ---
 
@@ -65,7 +65,8 @@ needs the when.
 stop to the next is the rate that strikes in that layer. With quiet, the two gate groups alone and a repeat of quiet
 to check drift, that is **8 contexts**, and labelling them needs an engine with 8 exact ordered positions: a 3-bit
 shaper, which the CSE catalogue did not have. A search of 2.4 million engines found that none exists in the
-catalogue's plain-binary sense, but 165 do once one input bit is polarity-coded. **H5 + CQB-020 + CQC-0734** was
+catalogue's plain-binary sense, but 165 do once one or two input bits are polarity-coded (4 need one, 161 need two).
+**H5 + CQB-020 + CQC-0734**, one of the 4 that need only one, was
 chosen and gated (64 of 64 write patterns).
 
 **What we found** (details in [RESULTS_P1B.md](RESULTS_P1B.md)); **7 of 7 predictions passed**
@@ -93,7 +94,7 @@ chosen and gated (64 of 64 write patterns).
 
 ```
 pip install numpy scipy matplotlib qiskit stim pymatching pytest
-python -m pytest                          # 21 tests
+python -m pytest                          # 27 tests
 python experiments/p1_part1.py            # the scored run (about 4 minutes), writes results/p1_part1/results.json
 python experiments/p1_part1_charts.py     # charts/
 python experiments/p1b.py                 # Part 1b scored run (about 4 minutes), writes results/p1b/results.json
@@ -108,6 +109,7 @@ python experiments/p1b_engine.py --cqblocks PATH --scan   # the engine search (n
 * `csea/code.py` - the surface code and the simulated devices (the crosstalk model)
 * `csea/probe.py` - sentinel settings, simulated readings, estimates, flags, cause attribution
 * `csea/decoders.py` - decoders B0, B1, P, S, O and the paired evaluation
+* `csea/chip.py`, `experiments/p2a_chip.py` - Part 2a: the 21-qubit chip probe (circuits, rehearsal on a simulated copy of the chip, analysis; IBM steps run only with `--submit`)
 * `csea/timing.py` - Part 1b: the 8 contexts, their engine labels, the timing-resolved probe and decoder model
 * `experiments/p1_part1.py` - the scored run; `results/p1_part1/` - its output; `charts/` - figures
 * `experiments/p1b.py`, `p1b_engine.py`, `p1b_diag_d3.py` - Part 1b scored run, engine search, post-hoc diagnostic; `results/p1b/`
@@ -123,6 +125,8 @@ python experiments/p1b_engine.py --cqblocks PATH --scan   # the engine search (n
   (2021).
 * A. Remm et al., "Experimentally informed decoding of stabilizer codes based on syndrome correlations", Physical
   Review Research (2026), doi:10.1103/z1ng-wg3k, arXiv:2502.17722.
+* R. Harper et al., "Characterising the failure mechanisms of error-corrected quantum logic gates", arXiv:2504.07258
+  (Nature Communications, 2026): crosstalk on IBM Heron.
 * Kang, Harper, Usman, Sevior, "Time-adaptive single-shot crosstalk detector on superconducting quantum computer",
   arXiv:2502.14225 (spectator qubits as crosstalk detectors).
 

@@ -9,8 +9,8 @@ Without --scan it gates and writes the chosen engine only.
 
 Definitions (CQBlocks): a time bit is a written part whose write moves the tick (Delta != 0). A *shaper* maps input
 level 0..2^n-1 (plain binary, bit k driving the k-th smallest Delta) to strictly increasing ticks. A *polarity-coded*
-shaper is the same after choosing, per time bit, which write state means input 1 (here: input 1 for one bit means
-"not written"); its tick map is still t(level) = t(0) + sum_k bit_k * D_k with fixed steps D_k, strictly increasing.
+shaper is the same after choosing, per time bit, which write state means input 1 (for the chosen engine: input 1 for one
+bit means "not written"; most of the others need two bits flipped); its tick map is still t(level) = t(0) + sum_k bit_k * D_k with fixed steps D_k, strictly increasing.
 """
 from __future__ import annotations
 
@@ -45,12 +45,13 @@ def main():
                                     (root / "clocks" / "CQClocks.jsonl").read_text().splitlines() if l.strip())}
 
     def codings(f):
-        """(kind, offsets, polarity) of the first increasing coding: 'plain' (CQBlocks definition), else polarity."""
+        """(kind, offsets, polarity) of an increasing coding with the FEWEST flipped bits: 'plain' (CQBlocks definition,
+        no flips), else 'polarity'. (Before 2026-12-10 this took the first coding in product order, not the fewest.)"""
         tp = f.time_parts
         ticks, inc, _ = f.ordered_map()
         if inc:
             return "plain", [t - ticks[0] for t in ticks], (0,) * len(tp)
-        for pol in itertools.product((0, 1), repeat=len(tp)):
+        for pol in sorted(itertools.product((0, 1), repeat=len(tp)), key=sum):
             eff = sorted((f.L2 - f.delta[i]) % f.L2 if p else f.delta[i] for i, p in zip(tp, pol))
             offs = [sum(((lev >> k) & 1) * eff[k] for k in range(len(eff))) for lev in range(2 ** len(eff))]
             if all(y > x for x, y in zip(offs, offs[1:])) and offs[-1] < f.L2:
@@ -71,6 +72,7 @@ def main():
         for hname in ("H5", "H7x"):
             H = host(hname)
             res = {"engines": 0, "three_or_more_time_bits": 0, "plain_shapers": 0, "polarity_shapers": 0,
+                   "polarity_by_fewest_flips": {}, "time_bits": {},
                    "examples": []}
             for pieces in itertools.chain(itertools.combinations(blocks, 2), itertools.product(blocks, clocks),
                                           itertools.combinations(clocks, 2)):
@@ -79,12 +81,17 @@ def main():
                 if len(f.time_parts) < 3:
                     continue
                 res["three_or_more_time_bits"] += 1
+                nb = str(len(f.time_parts))
+                res["time_bits"][nb] = res["time_bits"].get(nb, 0) + 1
                 c = codings(f)
                 if c:
                     res[c[0] + "_shapers"] += 1
+                    if c[0] == "polarity":
+                        k = str(sum(c[2]))
+                        res["polarity_by_fewest_flips"][k] = res["polarity_by_fewest_flips"].get(k, 0) + 1
                     if len(res["examples"]) < 10:
                         res["examples"].append(dict(pieces=[p.name for p in pieces], L=f.L, kind=c[0],
-                                                    offsets=c[1]))
+                                                    offsets=c[1], flipped=sum(c[2])))
             scan[hname] = res
             print(hname, {k: v for k, v in res.items() if k != "examples"}, f"[{time.time() - t0:.0f}s]", flush=True)
 

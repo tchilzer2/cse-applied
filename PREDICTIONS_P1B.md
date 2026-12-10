@@ -50,6 +50,13 @@ The tick map is still t(level) = t(0) + sum_k bit_k x step_k, with fixed steps, 
 Steps: 10,080 (CQB-020, written), 18,144 (H5's inner5 part, input 1 = not written: its own shift is 72,576 = -18,144
 mod L/2), 38,880 (CQC-0734, written). The gate (built construct, direct addressing, vs the engine's prediction of
 ticks, offsets, every part's state and class words) agrees on all 64 write patterns and both Auxiliary Control phases.
+
+> **Correction (2026-12-10, after the scored run; found in an audit).** Two descriptions above were imprecise; no
+> prediction, number or label is affected. (1) The 165 polarity-coded shapers do not all need just *one* flipped bit:
+> with the fewest flips counted, **4 need one bit and 161 need two**. (2) The chosen engine is not "the" smallest
+> period: **5 of the 165 share the smallest period (181,440)**; the 4 one-flip shapers are among them, and H5 + CQB-020
+> + CQC-0734 is the only one of those 4 built with a CQBlock. The search script now reports the fewest flips
+> (`experiments/p1b_engine.py`).
 As in Part 1, the engine supplies exact ordered labels; it runs nothing on the device.
 
 ## Simulated devices

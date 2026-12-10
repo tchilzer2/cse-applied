@@ -381,6 +381,13 @@
    "three_or_more_time_bits": 2718,
    "plain_shapers": 0,
    "polarity_shapers": 165,
+   "polarity_by_fewest_flips": {
+    "1": 4,
+    "2": 161
+   },
+   "time_bits": {
+    "3": 2718
+   },
    "examples": [
     {
      "pieces": [
@@ -398,7 +405,8 @@
       48960,
       57024,
       67104
-     ]
+     ],
+     "flipped": 1
     },
     {
      "pieces": [
@@ -416,7 +424,8 @@
       709920,
       753984,
       909504
-     ]
+     ],
+     "flipped": 2
     },
     {
      "pieces": [
@@ -434,7 +443,8 @@
       709920,
       753984,
       909504
-     ]
+     ],
+     "flipped": 2
     },
     {
      "pieces": [
@@ -452,7 +462,8 @@
       534240,
       643104,
       733824
-     ]
+     ],
+     "flipped": 2
     },
     {
      "pieces": [
@@ -470,7 +481,8 @@
       534240,
       643104,
       733824
-     ]
+     ],
+     "flipped": 2
     },
     {
      "pieces": [
@@ -488,7 +500,8 @@
       534240,
       643104,
       733824
-     ]
+     ],
+     "flipped": 2
     },
     {
      "pieces": [
@@ -506,7 +519,8 @@
       534240,
       643104,
       733824
-     ]
+     ],
+     "flipped": 2
     },
     {
      "pieces": [
@@ -524,7 +538,8 @@
       534240,
       643104,
       733824
-     ]
+     ],
+     "flipped": 2
     },
     {
      "pieces": [
@@ -542,7 +557,8 @@
       534240,
       643104,
       733824
-     ]
+     ],
+     "flipped": 2
     },
     {
      "pieces": [
@@ -560,7 +576,8 @@
       534240,
       643104,
       733824
-     ]
+     ],
+     "flipped": 2
     }
    ]
   },
@@ -569,6 +586,8 @@
    "three_or_more_time_bits": 0,
    "plain_shapers": 0,
    "polarity_shapers": 0,
+   "polarity_by_fewest_flips": {},
+   "time_bits": {},
    "examples": []
   }
  }

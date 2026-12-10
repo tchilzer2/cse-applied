@@ -1,0 +1,96 @@
+{
+ "durations_dt": {
+  "even": [
+   6519,
+   6519,
+   6519,
+   6519,
+   6519,
+   6519,
+   6519,
+   6519
+  ],
+  "odd": [
+   6619,
+   6619,
+   6619,
+   6619,
+   6619,
+   6619,
+   6619,
+   6619
+  ]
+ },
+ "ideal_all_zero": {
+  "even/quiet": true,
+  "even/A": true,
+  "even/B": true,
+  "even/AB": true,
+  "even/M": true,
+  "even/AM": true,
+  "even/BM": true,
+  "even/ABM": true,
+  "odd/quiet": true,
+  "odd/A": true,
+  "odd/B": true,
+  "odd/AB": true,
+  "odd/M": true,
+  "odd/AM": true,
+  "odd/BM": true,
+  "odd/ABM": true
+ },
+ "n_cz": {
+  "even/quiet": 0,
+  "even/A": 50,
+  "even/B": 50,
+  "even/AB": 100,
+  "even/M": 0,
+  "even/AM": 50,
+  "even/BM": 50,
+  "even/ABM": 100,
+  "odd/quiet": 0,
+  "odd/A": 50,
+  "odd/B": 50,
+  "odd/AB": 100,
+  "odd/M": 0,
+  "odd/AM": 50,
+  "odd/BM": 50,
+  "odd/ABM": 100
+ },
+ "n_mid_measure": {
+  "even/quiet": 0,
+  "even/A": 0,
+  "even/B": 0,
+  "even/AB": 0,
+  "even/M": 100,
+  "even/AM": 100,
+  "even/BM": 100,
+  "even/ABM": 100,
+  "odd/quiet": 0,
+  "odd/A": 0,
+  "odd/B": 0,
+  "odd/AB": 0,
+  "odd/M": 100,
+  "odd/AM": 100,
+  "odd/BM": 100,
+  "odd/ABM": 100
+ },
+ "circuit_length_us": 26.476000000000003,
+ "equal_length_per_setting": {
+  "even": true,
+  "odd": true
+ },
+ "main_shots": 320000,
+ "estimated_seconds_main": 114.80000000000001,
+ "estimated_seconds_pilot": 4.36,
+ "engine_labels": {
+  "quiet": 7793,
+  "A": 17873,
+  "B": 25937,
+  "AB": 36017,
+  "M": 46673,
+  "AM": 56753,
+  "BM": 64817,
+  "ABM": 74897
+ }
+}

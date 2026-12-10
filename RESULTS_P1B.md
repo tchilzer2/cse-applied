@@ -24,9 +24,11 @@ changed between that commit and the scored run.
 1. **The Chilzer State Engine now does a job its catalogue could not do before.** The design needs 8 exact, ordered
    context labels: a 3-bit *shaper*. No such engine is listed in CQBlocks. A full search found that among the
    2,418,900 engines built from host H5 and any two of the 200 CQBlocks and 2,000 CQClocks, **2,718 have three
-   time bits, but none is a shaper in the catalogue's plain-binary sense; 165 are, once one bit is polarity-coded**
-   (input 1 means "not written" for that bit). No engine on host H7x has three time bits at all. The chosen engine,
-   **H5 + CQB-020 + CQC-0734**, gives ticks t(level) = 7,793 + 10,080 b0 + 18,144 b1 + 38,880 b2, strictly increasing
+   time bits, but none is a shaper in the catalogue's plain-binary sense; 165 are, once one or two bits are
+   polarity-coded** (input 1 means "not written" for that bit): 4 need one flipped bit, 161 need two. *(Corrected
+   2026-12-10: the first version said "one bit" for all 165.)* No engine on host H7x has three time bits at all. The chosen engine,
+   **H5 + CQB-020 + CQC-0734** (one of the 4 one-flip shapers, which share the smallest period, 181,440; the only one
+   of them built with a CQBlock), gives ticks t(level) = 7,793 + 10,080 b0 + 18,144 b1 + 38,880 b2, strictly increasing
    over all 8 levels. The built construct agrees with the engine's prediction for every write pattern and both
    Auxiliary Control phases (`data/P1B_engine.json`, `experiments/p1b_engine.py`). Polarity coding is a new, simple
    extension of the CSE's shaping law: it turns 165 engines that were not shapers into shapers.

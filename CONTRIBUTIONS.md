@@ -10,6 +10,13 @@ Everyone who helps this work is credited by name. This file is where that credit
 | **Patch** (Thomas's name for ChatGPT, OpenAI), AI contributor | Proposed the target problem (crosstalk and correlated errors seen by surface-code decoders) and the first design, in a conversation with Thomas on 2026-12-10: the H5 + CQB-004 configuration and its four-context map, the plane-17 sentinel beside a stabilizer layer, the two-sentinel covariance, and feeding context-dependent error models to a matching decoder |
 | **Claude** (Anthropic, Claude Opus 5.5), AI contributor | Review of Patch's design (checked CQB-004 against its data sheet; noted that the CSE's role here is labelling, and that the probe is the working part); the simulation design and the pre-registered predictions; all code (`csea/`, experiments, tests); the syndrome-calibration comparison; the analysis and the documents, directed and reviewed by the author |
 
+## Phase 1, Part 1b
+
+| Who | What |
+|---|---|
+| **Thomas Michael Chilzer Jr.** (author) | The engine, its shaping law and the CQBlocks and CQClocks searched; the choice to do Part 1b in simulation before using IBM time; every decision on what to test, publish and license; review |
+| **Claude** (Anthropic, Claude Opus 5.5), AI contributor | The timing-resolved design (round stopped after each CX layer), the engine search that found the polarity-coded 3-bit shapers, the pre-registered predictions, the code, the post-hoc distance-3 diagnostic and the documents, directed and reviewed by the author |
+
 The prior work this builds on is cited in the README: Stim (Gidney), PyMatching (Higgott and Gidney),
 syndrome-correlation calibration (Spitz et al.; Google Quantum AI; Remm et al.), and spectator-qubit crosstalk
 detection (Kang et al.). Their methods are theirs.

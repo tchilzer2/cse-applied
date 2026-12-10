@@ -12,7 +12,7 @@ result reported, whichever way it goes.*
 
 | Phase | Problem | Status |
 |---|---|---|
-| **1** | **Crosstalk and the error-correction decoder.** Quantum computers protect information with error correction; a *decoder* reads the checks and works out what went wrong. It needs an accurate picture of the hardware's errors, and crosstalk (errors caused by neighbouring gates, some only when two gate groups run at once, some striking two qubits together) spoils that picture. | Part 1 (simulation): **done** (this release). Part 2 (IBM hardware): planned |
+| **1** | **Crosstalk and the error-correction decoder.** Quantum computers protect information with error correction; a *decoder* reads the checks and works out what went wrong. It needs an accurate picture of the hardware's errors, and crosstalk (errors caused by neighbouring gates, some only when two gate groups run at once, some striking two qubits together) spoils that picture. | Part 1 (simulation): **done**, 7 of 9. Part 1b (timing, simulation): **done**, 7 of 7 (this release). Part 2 (IBM hardware): planned |
 
 ---
 
@@ -56,11 +56,34 @@ advance. Everything that would count as success or failure was committed to git 
 * **Next:** a timing-resolved probe (Part 1b), which needs 8 ordered context labels. The CSE's catalogue tops out at
   4 today, so a 3-bit shaper block would give the engine a real job here. Then IBM hardware (Part 2).
 
+## Phase 1, Part 1b in plain words
+
+**The gap Part 1 left.** The sentinel learned *how often* each qubit is hit, not *when* in the round, and the decoder
+needs the when.
+
+**What we tried.** Stop the round after CX layer 1, 2, 3 or 4 and read the sentinels each time: the increase from one
+stop to the next is the rate that strikes in that layer. With quiet, the two gate groups alone and a repeat of quiet
+to check drift, that is **8 contexts**, and labelling them needs an engine with 8 exact ordered positions: a 3-bit
+shaper, which the CSE catalogue did not have. A search of 2.4 million engines found that none exists in the
+catalogue's plain-binary sense, but 165 do once one input bit is polarity-coded. **H5 + CQB-020 + CQC-0734** was
+chosen and gated (64 of 64 write patterns).
+
+**What we found** (details in [RESULTS_P1B.md](RESULTS_P1B.md)); **7 of 7 predictions passed**
+([PREDICTIONS_P1B.md](PREDICTIONS_P1B.md), committed before the run):
+
+* The probe found the right CX layer for **116 of 116** crosstalk features.
+* The decoder built from it closed **98.7%** of the gap to the true-model decoder (Part 1's rule on the same data:
+  69%), with **47% fewer logical errors** than the calibration-only decoder (median), significant on 10 of 10 devices.
+* With no crosstalk it changes nothing (Part 1's A9 failure is fixed).
+* Plainly: syndrome statistics are still marginally better for decoder weights (significantly on 4 of 10 devices, by
+  small margins). At distance 3, the decoder was worse than plain on 2 of 10 devices. A post-hoc diagnostic traced
+  this to how tiny extra pair mechanisms enter the matching graph; it affects the *true* model the same way, and a
+  simple rule removes it.
 ## What does what
 
 | Piece | Role in Part 1 | From |
 |---|---|---|
-| Chilzer State Engine, H5 + CQB-004 | Four exact, ordered labels for the four contexts of the 2 x 2 design. **Bookkeeping: it runs no gates and times nothing.** | CQBlocks (DOI 10.5281/zenodo.24908937), `data/CQB-004_sheet.json` |
+| Chilzer State Engine, H5 + CQB-004 (Part 1); H5 + CQB-020 + CQC-0734 (Part 1b) | Exact, ordered labels: 4 for the 2 x 2 design, 8 for the timing design (a polarity-coded 3-bit shaper found by search). **Bookkeeping: it runs no gates and times nothing.** | CQBlocks (DOI 10.5281/zenodo.24908937), `data/CQB-004_sheet.json`, `data/P1B_engine.json` |
 | Plane-17 sentinel probe | The measuring instrument | Rotational Relationship Lab part 3, Phase 7 (DOI 10.5281/zenodo.24847073) |
 | The 2 x 2 context design | Names the *cause* of each crosstalk feature (Z-check gates, X-check gates, or only both together) | This work (first proposed by Patch, see CONTRIBUTIONS.md) |
 | Surface code, decoder | Standard tools: Stim rotated surface code, PyMatching | Gidney 2021; Higgott and Gidney |
@@ -70,9 +93,12 @@ advance. Everything that would count as success or failure was committed to git 
 
 ```
 pip install numpy scipy matplotlib qiskit stim pymatching pytest
-python -m pytest                          # 17 tests
+python -m pytest                          # 21 tests
 python experiments/p1_part1.py            # the scored run (about 4 minutes), writes results/p1_part1/results.json
 python experiments/p1_part1_charts.py     # charts/
+python experiments/p1b.py                 # Part 1b scored run (about 4 minutes), writes results/p1b/results.json
+python experiments/p1b_charts.py
+python experiments/p1b_engine.py --cqblocks PATH --scan   # the engine search (needs a CQBlocks checkout)
 ```
 
 ## Files
@@ -82,7 +108,9 @@ python experiments/p1_part1_charts.py     # charts/
 * `csea/code.py` - the surface code and the simulated devices (the crosstalk model)
 * `csea/probe.py` - sentinel settings, simulated readings, estimates, flags, cause attribution
 * `csea/decoders.py` - decoders B0, B1, P, S, O and the paired evaluation
+* `csea/timing.py` - Part 1b: the 8 contexts, their engine labels, the timing-resolved probe and decoder model
 * `experiments/p1_part1.py` - the scored run; `results/p1_part1/` - its output; `charts/` - figures
+* `experiments/p1b.py`, `p1b_engine.py`, `p1b_diag_d3.py` - Part 1b scored run, engine search, post-hoc diagnostic; `results/p1b/`
 
 ## Related work
 

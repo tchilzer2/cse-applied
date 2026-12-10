@@ -1,0 +1,3169 @@
+{
+ "config": {
+  "p": 0.002,
+  "seeds": [
+   301,
+   302,
+   303,
+   304,
+   305,
+   306,
+   307,
+   308,
+   309,
+   310
+  ],
+  "quiet_seed": 401,
+  "probe_shots": 20000,
+  "eval_shots": 1000000,
+  "alpha": 0.01,
+  "contexts": [
+   "quiet",
+   "A",
+   "B",
+   "AB1",
+   "AB2",
+   "AB3",
+   "AB4",
+   "quiet2"
+  ]
+ },
+ "T1": {
+  "engine": "H5 + CQB-020 + CQC-0734",
+  "coding": "polarity",
+  "labels": {
+   "quiet": 7793,
+   "A": 17873,
+   "B": 25937,
+   "AB1": 36017,
+   "AB2": 46673,
+   "AB3": 56753,
+   "AB4": 64817,
+   "quiet2": 74897
+  },
+  "gate": {
+   "patterns": 64,
+   "write_bits": 6,
+   "complete": true,
+   "all_two_state": true,
+   "agree": true,
+   "note": "built construct (direct addressing) vs engine prediction: ticks, offsets, every part's state and class words, for every write pattern and both Auxiliary Control phases"
+  },
+  "passed": true
+ },
+ "layout_d5": {
+  "data": 25,
+  "pairs": 72,
+  "single_settings": 4,
+  "pair_settings": 30
+ },
+ "d5": [
+  {
+   "seed": 301,
+   "n_features": 18,
+   "model_features": 49,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.018208,
+    "P": 0.012272,
+    "P_T": 0.009236,
+    "O": 0.009393,
+    "S": 0.009229,
+    "P_T@2000": 0.01013,
+    "P_T@5000": 0.009871,
+    "P_T@20000": 0.009236
+   },
+   "fails": {
+    "B0": 18208,
+    "P": 12272,
+    "P_T": 9236,
+    "O": 9393,
+    "S": 9229,
+    "P_T@2000": 10130,
+    "P_T@5000": 9871,
+    "P_T@20000": 9236
+   },
+   "P_T<B0": {
+    "only_better_wrong": 2946,
+    "only_worse_wrong": 11918,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 1943,
+    "only_worse_wrong": 4979,
+    "p": 1.0544533957845944e-301
+   },
+   "P<B0": {
+    "only_better_wrong": 2055,
+    "only_worse_wrong": 7991,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 2785,
+    "only_worse_wrong": 11600,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 1004,
+    "only_worse_wrong": 997,
+    "p": 0.5709657872251878
+   },
+   "S<P_T": {
+    "only_better_wrong": 997,
+    "only_worse_wrong": 1004,
+    "p": 0.44665184154414134
+   },
+   "B0<P_T": {
+    "only_better_wrong": 11918,
+    "only_worse_wrong": 2946,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.6733976176971072,
+   "gap_closure_P_T": 1.0178105501985253,
+   "gap_closure_S": 1.0186046511627909,
+   "gap_closure_P_T@2000": 0.9163925127623369,
+   "gap_closure_P_T@5000": 0.9457742484401589,
+   "gap_closure_P_T@20000": 1.0178105501985253,
+   "t2_n": 9,
+   "t2_ok": 9,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      16
+     ],
+     "prob": 0.006663343229524439,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      14,
+      16
+     ],
+     "prob": 0.0032509457949731215,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      16,
+      27
+     ],
+     "prob": 0.002004123917041507,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      18,
+      27
+     ],
+     "prob": 0.006051238143454763,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      29,
+      42
+     ],
+     "prob": 0.004841553059247493,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      47
+     ],
+     "prob": 0.006690130852740194,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      40,
+      51
+     ],
+     "prob": 0.005499835268106652,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      51,
+      53
+     ],
+     "prob": 0.0026195560588610986,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "single",
+     "q": [
+      20
+     ],
+     "prob": 0.011087850680360157,
+     "layer": 2,
+     "found": 2
+    }
+   ],
+   "t6_pairs": 8,
+   "t6_ok": 8,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  },
+  {
+   "seed": 302,
+   "n_features": 19,
+   "model_features": 53,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.012325,
+    "P": 0.007756,
+    "P_T": 0.006438,
+    "O": 0.006314,
+    "S": 0.00628,
+    "P_T@2000": 0.007029,
+    "P_T@5000": 0.006461,
+    "P_T@20000": 0.006438
+   },
+   "fails": {
+    "B0": 12325,
+    "P": 7756,
+    "P_T": 6438,
+    "O": 6314,
+    "S": 6280,
+    "P_T@2000": 7029,
+    "P_T@5000": 6461,
+    "P_T@20000": 6438
+   },
+   "P_T<B0": {
+    "only_better_wrong": 1814,
+    "only_worse_wrong": 7701,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 1131,
+    "only_worse_wrong": 2449,
+    "p": 3.461068046469503e-110
+   },
+   "P<B0": {
+    "only_better_wrong": 2232,
+    "only_worse_wrong": 6801,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 1871,
+    "only_worse_wrong": 7882,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 661,
+    "only_worse_wrong": 503,
+    "p": 0.9999984743227825
+   },
+   "S<P_T": {
+    "only_better_wrong": 503,
+    "only_worse_wrong": 661,
+    "p": 2.028481713216431e-06
+   },
+   "B0<P_T": {
+    "only_better_wrong": 7701,
+    "only_worse_wrong": 1814,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.7601064714689736,
+   "gap_closure_P_T": 0.979371152886375,
+   "gap_closure_S": 1.0056562967892198,
+   "gap_closure_P_T@2000": 0.8810514057561138,
+   "gap_closure_P_T@5000": 0.9755448344701382,
+   "gap_closure_P_T@20000": 0.979371152886375,
+   "t2_n": 12,
+   "t2_ok": 12,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      12
+     ],
+     "prob": 0.004177253513329574,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      7
+     ],
+     "prob": 0.005343085707322917,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      7,
+      9
+     ],
+     "prob": 0.002634684686453164,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      7,
+      18
+     ],
+     "prob": 0.006342856501859392,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      25,
+      36
+     ],
+     "prob": 0.005840670399359767,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      27,
+      38
+     ],
+     "prob": 0.002453718346023693,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      29,
+      40
+     ],
+     "prob": 0.0029695711866407504,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      36,
+      38
+     ],
+     "prob": 0.002501409579477283,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      49
+     ],
+     "prob": 0.002206358266210362,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      42,
+      53
+     ],
+     "prob": 0.003782941170344873,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "single",
+     "q": [
+      23
+     ],
+     "prob": 0.0063481512403971594,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "single",
+     "q": [
+      51
+     ],
+     "prob": 0.009578273570332497,
+     "layer": 4,
+     "found": 4
+    }
+   ],
+   "t6_pairs": 10,
+   "t6_ok": 10,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  },
+  {
+   "seed": 303,
+   "n_features": 17,
+   "model_features": 48,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.022371,
+    "P": 0.012094,
+    "P_T": 0.010542,
+    "O": 0.010798,
+    "S": 0.01063,
+    "P_T@2000": 0.010705,
+    "P_T@5000": 0.010792,
+    "P_T@20000": 0.010542
+   },
+   "fails": {
+    "B0": 22371,
+    "P": 12094,
+    "P_T": 10542,
+    "O": 10798,
+    "S": 10630,
+    "P_T@2000": 10705,
+    "P_T@5000": 10792,
+    "P_T@20000": 10542
+   },
+   "P_T<B0": {
+    "only_better_wrong": 4253,
+    "only_worse_wrong": 16082,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 2108,
+    "only_worse_wrong": 3660,
+    "p": 4.0011586234112033e-94
+   },
+   "P<B0": {
+    "only_better_wrong": 4101,
+    "only_worse_wrong": 14378,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 4747,
+    "only_worse_wrong": 16320,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 1250,
+    "only_worse_wrong": 1338,
+    "p": 0.04360821198396381
+   },
+   "S<P_T": {
+    "only_better_wrong": 1338,
+    "only_worse_wrong": 1250,
+    "p": 0.9599055977233639
+   },
+   "B0<P_T": {
+    "only_better_wrong": 16082,
+    "only_worse_wrong": 4253,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.8880152078112848,
+   "gap_closure_P_T": 1.0221204527780179,
+   "gap_closure_S": 1.0145165471355742,
+   "gap_closure_P_T@2000": 1.0080359457357644,
+   "gap_closure_P_T@5000": 1.0005184481119849,
+   "gap_closure_P_T@20000": 1.0221204527780179,
+   "t2_n": 9,
+   "t2_ok": 9,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      3
+     ],
+     "prob": 0.005638127115665113,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      5
+     ],
+     "prob": 0.0020784049032475647,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      12
+     ],
+     "prob": 0.0020507847664600763,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      14
+     ],
+     "prob": 0.006241992673113519,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      7,
+      16
+     ],
+     "prob": 0.003080380638433199,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      16,
+      18
+     ],
+     "prob": 0.0072181672964707335,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      25,
+      36
+     ],
+     "prob": 0.0064652852820499835,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      29,
+      40
+     ],
+     "prob": 0.0030934016096688774,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      51,
+      53
+     ],
+     "prob": 0.007537964159429866,
+     "layer": 2,
+     "found": 2
+    }
+   ],
+   "t6_pairs": 9,
+   "t6_ok": 9,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  },
+  {
+   "seed": 304,
+   "n_features": 33,
+   "model_features": 65,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.041087,
+    "P": 0.02969,
+    "P_T": 0.024879,
+    "O": 0.0249,
+    "S": 0.024744,
+    "P_T@2000": 0.026222,
+    "P_T@5000": 0.025459,
+    "P_T@20000": 0.024879
+   },
+   "fails": {
+    "B0": 41087,
+    "P": 29690,
+    "P_T": 24879,
+    "O": 24900,
+    "S": 24744,
+    "P_T@2000": 26222,
+    "P_T@5000": 25459,
+    "P_T@20000": 24879
+   },
+   "P_T<B0": {
+    "only_better_wrong": 7718,
+    "only_worse_wrong": 23926,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 4882,
+    "only_worse_wrong": 9693,
+    "p": 0.0
+   },
+   "P<B0": {
+    "only_better_wrong": 6746,
+    "only_worse_wrong": 18143,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 7130,
+    "only_worse_wrong": 23317,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 1901,
+    "only_worse_wrong": 1766,
+    "p": 0.987650253113088
+   },
+   "S<P_T": {
+    "only_better_wrong": 1766,
+    "only_worse_wrong": 1901,
+    "p": 0.013447698382937967
+   },
+   "B0<P_T": {
+    "only_better_wrong": 23926,
+    "only_worse_wrong": 7718,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.7040835238154073,
+   "gap_closure_P_T": 1.001297337369494,
+   "gap_closure_S": 1.0096373633162414,
+   "gap_closure_P_T@2000": 0.9183295236918515,
+   "gap_closure_P_T@5000": 0.9654661147834682,
+   "gap_closure_P_T@20000": 1.001297337369494,
+   "t2_n": 22,
+   "t2_ok": 22,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      7
+     ],
+     "prob": 0.004738987268547056,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      14
+     ],
+     "prob": 0.004950392515654258,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      16
+     ],
+     "prob": 0.0022240146711218606,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      7,
+      16
+     ],
+     "prob": 0.003803869307342729,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      7,
+      20
+     ],
+     "prob": 0.0052902207493163884,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      12,
+      14
+     ],
+     "prob": 0.005482373241567878,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      12,
+      23
+     ],
+     "prob": 0.004425527962820657,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      14,
+      16
+     ],
+     "prob": 0.0033394073979533504,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      14,
+      25
+     ],
+     "prob": 0.0043597341152268754,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      16,
+      18
+     ],
+     "prob": 0.003752865363577509,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      16,
+      25
+     ],
+     "prob": 0.00434041245654453,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      25,
+      34
+     ],
+     "prob": 0.003923240005963432,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      25,
+      36
+     ],
+     "prob": 0.006562274402952083,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      25,
+      38
+     ],
+     "prob": 0.003535194115044703,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      34,
+      47
+     ],
+     "prob": 0.0037010514869434867,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      36,
+      38
+     ],
+     "prob": 0.007179285721952855,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      40
+     ],
+     "prob": 0.0032169941730691544,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      47
+     ],
+     "prob": 0.0029069809266575515,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      49
+     ],
+     "prob": 0.003753711581375586,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      51
+     ],
+     "prob": 0.0032239418574799535,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      40,
+      42
+     ],
+     "prob": 0.005243710786573372,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "single",
+     "q": [
+      9
+     ],
+     "prob": 0.008250258839620689,
+     "layer": 1,
+     "found": 1
+    }
+   ],
+   "t6_pairs": 21,
+   "t6_ok": 21,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  },
+  {
+   "seed": 305,
+   "n_features": 17,
+   "model_features": 44,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.017922,
+    "P": 0.012295,
+    "P_T": 0.010309,
+    "O": 0.010263,
+    "S": 0.010275,
+    "P_T@2000": 0.010356,
+    "P_T@5000": 0.010695,
+    "P_T@20000": 0.010309
+   },
+   "fails": {
+    "B0": 17922,
+    "P": 12295,
+    "P_T": 10309,
+    "O": 10263,
+    "S": 10275,
+    "P_T@2000": 10356,
+    "P_T@5000": 10695,
+    "P_T@20000": 10309
+   },
+   "P_T<B0": {
+    "only_better_wrong": 3259,
+    "only_worse_wrong": 10872,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 3018,
+    "only_worse_wrong": 5004,
+    "p": 3.024286349051259e-110
+   },
+   "P<B0": {
+    "only_better_wrong": 2873,
+    "only_worse_wrong": 8500,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 3379,
+    "only_worse_wrong": 11038,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 963,
+    "only_worse_wrong": 929,
+    "p": 0.7894857935559811
+   },
+   "S<P_T": {
+    "only_better_wrong": 929,
+    "only_worse_wrong": 963,
+    "p": 0.22402900236687012
+   },
+   "B0<P_T": {
+    "only_better_wrong": 10872,
+    "only_worse_wrong": 3259,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.7346912129520824,
+   "gap_closure_P_T": 0.9939939939939939,
+   "gap_closure_S": 0.9984332158245202,
+   "gap_closure_P_T@2000": 0.9878574226400312,
+   "gap_closure_P_T@5000": 0.9435957696827262,
+   "gap_closure_P_T@20000": 0.9939939939939939,
+   "t2_n": 9,
+   "t2_ok": 9,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      12
+     ],
+     "prob": 0.005123365698417456,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      9,
+      18
+     ],
+     "prob": 0.003966255563444227,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      14,
+      16
+     ],
+     "prob": 0.0033744227556644743,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      27,
+      29
+     ],
+     "prob": 0.003881980602067883,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      34,
+      45
+     ],
+     "prob": 0.0026923840397040403,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      34,
+      47
+     ],
+     "prob": 0.004036337023883162,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      40
+     ],
+     "prob": 0.004908951639095558,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      40,
+      51
+     ],
+     "prob": 0.005553155028750526,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "single",
+     "q": [
+      23
+     ],
+     "prob": 0.006806815128120352,
+     "layer": 2,
+     "found": 2
+    }
+   ],
+   "t6_pairs": 8,
+   "t6_ok": 8,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  },
+  {
+   "seed": 306,
+   "n_features": 17,
+   "model_features": 45,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.009959,
+    "P": 0.007341,
+    "P_T": 0.006901,
+    "O": 0.006854,
+    "S": 0.006524,
+    "P_T@2000": 0.008451,
+    "P_T@5000": 0.007063,
+    "P_T@20000": 0.006901
+   },
+   "fails": {
+    "B0": 9959,
+    "P": 7341,
+    "P_T": 6901,
+    "O": 6854,
+    "S": 6524,
+    "P_T@2000": 8451,
+    "P_T@5000": 7063,
+    "P_T@20000": 6901
+   },
+   "P_T<B0": {
+    "only_better_wrong": 1806,
+    "only_worse_wrong": 4864,
+    "p": 1.32669e-318
+   },
+   "P_T<P": {
+    "only_better_wrong": 1039,
+    "only_worse_wrong": 1479,
+    "p": 8.879898340506856e-19
+   },
+   "P<B0": {
+    "only_better_wrong": 1931,
+    "only_worse_wrong": 4549,
+    "p": 7.962113893044969e-239
+   },
+   "O<B0": {
+    "only_better_wrong": 1791,
+    "only_worse_wrong": 4896,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 834,
+    "only_worse_wrong": 457,
+    "p": 1.0
+   },
+   "S<P_T": {
+    "only_better_wrong": 457,
+    "only_worse_wrong": 834,
+    "p": 2.8164262904470867e-26
+   },
+   "B0<P_T": {
+    "only_better_wrong": 4864,
+    "only_worse_wrong": 1806,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.8431561996779388,
+   "gap_closure_P_T": 0.9848631239935587,
+   "gap_closure_S": 1.1062801932367148,
+   "gap_closure_P_T@2000": 0.4856682769726249,
+   "gap_closure_P_T@5000": 0.9326892109500805,
+   "gap_closure_P_T@20000": 0.9848631239935587,
+   "t2_n": 7,
+   "t2_ok": 7,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      3
+     ],
+     "prob": 0.0043358180743214856,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      9,
+      20
+     ],
+     "prob": 0.006032217294378535,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      14,
+      25
+     ],
+     "prob": 0.0022685466767876344,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      16,
+      18
+     ],
+     "prob": 0.0028884865346284283,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      27,
+      40
+     ],
+     "prob": 0.004459721936216786,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      29,
+      42
+     ],
+     "prob": 0.0022783624543675396,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "single",
+     "q": [
+      53
+     ],
+     "prob": 0.008338259893603126,
+     "layer": 4,
+     "found": 4
+    }
+   ],
+   "t6_pairs": 6,
+   "t6_ok": 6,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  },
+  {
+   "seed": 307,
+   "n_features": 20,
+   "model_features": 51,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.016357,
+    "P": 0.011082,
+    "P_T": 0.007217,
+    "O": 0.007032,
+    "S": 0.006999,
+    "P_T@2000": 0.008505,
+    "P_T@5000": 0.00805,
+    "P_T@20000": 0.007217
+   },
+   "fails": {
+    "B0": 16357,
+    "P": 11082,
+    "P_T": 7217,
+    "O": 7032,
+    "S": 6999,
+    "P_T@2000": 8505,
+    "P_T@5000": 8050,
+    "P_T@20000": 7217
+   },
+   "P_T<B0": {
+    "only_better_wrong": 1809,
+    "only_worse_wrong": 10949,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 2287,
+    "only_worse_wrong": 6152,
+    "p": 0.0
+   },
+   "P<B0": {
+    "only_better_wrong": 3509,
+    "only_worse_wrong": 8784,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 2029,
+    "only_worse_wrong": 11354,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 928,
+    "only_worse_wrong": 710,
+    "p": 0.9999999700259681
+   },
+   "S<P_T": {
+    "only_better_wrong": 710,
+    "only_worse_wrong": 928,
+    "p": 3.951686961714445e-08
+   },
+   "B0<P_T": {
+    "only_better_wrong": 10949,
+    "only_worse_wrong": 1809,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.5656836461126006,
+   "gap_closure_P_T": 0.9801608579088471,
+   "gap_closure_S": 1.003538873994638,
+   "gap_closure_P_T@2000": 0.8420375335120643,
+   "gap_closure_P_T@5000": 0.8908310991957105,
+   "gap_closure_P_T@20000": 0.9801608579088471,
+   "t2_n": 15,
+   "t2_ok": 15,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      14
+     ],
+     "prob": 0.0026927191226906173,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      7,
+      9
+     ],
+     "prob": 0.004082481827115447,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      14,
+      16
+     ],
+     "prob": 0.0029224617166765695,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      14,
+      25
+     ],
+     "prob": 0.0021543187482066474,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      18,
+      29
+     ],
+     "prob": 0.0031235543774747482,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      27,
+      29
+     ],
+     "prob": 0.006603756331743112,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      27,
+      38
+     ],
+     "prob": 0.0026850096256313383,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      29,
+      40
+     ],
+     "prob": 0.005299848454353907,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      29,
+      42
+     ],
+     "prob": 0.003029445984144542,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      31,
+      40
+     ],
+     "prob": 0.0021619288010721626,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      40
+     ],
+     "prob": 0.002687345231836635,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      40,
+      53
+     ],
+     "prob": 0.0023425396947037136,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "single",
+     "q": [
+      20
+     ],
+     "prob": 0.008906929371947103,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "single",
+     "q": [
+      45
+     ],
+     "prob": 0.01120337799035492,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "single",
+     "q": [
+      47
+     ],
+     "prob": 0.006574153909332067,
+     "layer": 2,
+     "found": 2
+    }
+   ],
+   "t6_pairs": 12,
+   "t6_ok": 12,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  },
+  {
+   "seed": 308,
+   "n_features": 19,
+   "model_features": 50,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.015024,
+    "P": 0.010327,
+    "P_T": 0.007965,
+    "O": 0.007884,
+    "S": 0.007896,
+    "P_T@2000": 0.008879,
+    "P_T@5000": 0.007959,
+    "P_T@20000": 0.007965
+   },
+   "fails": {
+    "B0": 15024,
+    "P": 10327,
+    "P_T": 7965,
+    "O": 7884,
+    "S": 7896,
+    "P_T@2000": 8879,
+    "P_T@5000": 7959,
+    "P_T@20000": 7965
+   },
+   "P_T<B0": {
+    "only_better_wrong": 2097,
+    "only_worse_wrong": 9156,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 2259,
+    "only_worse_wrong": 4621,
+    "p": 3.818333337484599e-182
+   },
+   "P<B0": {
+    "only_better_wrong": 3625,
+    "only_worse_wrong": 8322,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 2176,
+    "only_worse_wrong": 9316,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 747,
+    "only_worse_wrong": 678,
+    "p": 0.968174023123552
+   },
+   "S<P_T": {
+    "only_better_wrong": 678,
+    "only_worse_wrong": 747,
+    "p": 0.03580413270786725
+   },
+   "B0<P_T": {
+    "only_better_wrong": 9156,
+    "only_worse_wrong": 2097,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.6578431372549021,
+   "gap_closure_P_T": 0.988655462184874,
+   "gap_closure_S": 0.9983193277310924,
+   "gap_closure_P_T@2000": 0.8606442577030813,
+   "gap_closure_P_T@5000": 0.9894957983193277,
+   "gap_closure_P_T@20000": 0.988655462184874,
+   "t2_n": 15,
+   "t2_ok": 15,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      5
+     ],
+     "prob": 0.005526950360712844,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      12
+     ],
+     "prob": 0.002226968784075486,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      7
+     ],
+     "prob": 0.0066717892015925075,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      7,
+      16
+     ],
+     "prob": 0.0020113044855586903,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      12,
+      23
+     ],
+     "prob": 0.004747750250295239,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      14,
+      25
+     ],
+     "prob": 0.003866232508088901,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      16,
+      27
+     ],
+     "prob": 0.006877444429832968,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      18,
+      29
+     ],
+     "prob": 0.004443186771870418,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      25,
+      27
+     ],
+     "prob": 0.002558644312900774,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      27,
+      29
+     ],
+     "prob": 0.002020238546066335,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      29,
+      31
+     ],
+     "prob": 0.005112665844860764,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      34,
+      45
+     ],
+     "prob": 0.0076646936301283655,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      36,
+      38
+     ],
+     "prob": 0.00331636799274045,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      36,
+      49
+     ],
+     "prob": 0.0036497538343089066,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      47
+     ],
+     "prob": 0.0026413410924867845,
+     "layer": 4,
+     "found": 4
+    }
+   ],
+   "t6_pairs": 15,
+   "t6_ok": 15,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  },
+  {
+   "seed": 309,
+   "n_features": 15,
+   "model_features": 35,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.008304,
+    "P": 0.007358,
+    "P_T": 0.005143,
+    "O": 0.004977,
+    "S": 0.004939,
+    "P_T@2000": 0.005,
+    "P_T@5000": 0.005032,
+    "P_T@20000": 0.005143
+   },
+   "fails": {
+    "B0": 8304,
+    "P": 7358,
+    "P_T": 5143,
+    "O": 4977,
+    "S": 4939,
+    "P_T@2000": 5000,
+    "P_T@5000": 5032,
+    "P_T@20000": 5143
+   },
+   "P_T<B0": {
+    "only_better_wrong": 1153,
+    "only_worse_wrong": 4314,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 1045,
+    "only_worse_wrong": 3260,
+    "p": 3.7476263489115026e-262
+   },
+   "P<B0": {
+    "only_better_wrong": 1335,
+    "only_worse_wrong": 2281,
+    "p": 1.4040528638283147e-56
+   },
+   "O<B0": {
+    "only_better_wrong": 1084,
+    "only_worse_wrong": 4411,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 723,
+    "only_worse_wrong": 519,
+    "p": 0.9999999972263596
+   },
+   "S<P_T": {
+    "only_better_wrong": 519,
+    "only_worse_wrong": 723,
+    "p": 3.899922412818802e-09
+   },
+   "B0<P_T": {
+    "only_better_wrong": 4314,
+    "only_worse_wrong": 1153,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.28434024646828987,
+   "gap_closure_P_T": 0.9501051998797715,
+   "gap_closure_S": 1.0114217012323414,
+   "gap_closure_P_T@2000": 0.9930868650435827,
+   "gap_closure_P_T@5000": 0.9834685903216109,
+   "gap_closure_P_T@20000": 0.9501051998797715,
+   "t2_n": 7,
+   "t2_ok": 7,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      7
+     ],
+     "prob": 0.0055282087867936725,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      9,
+      20
+     ],
+     "prob": 0.0026597338329339064,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      14,
+      16
+     ],
+     "prob": 0.0022616071610202936,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      23,
+      34
+     ],
+     "prob": 0.0058491113454455235,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      29,
+      38
+     ],
+     "prob": 0.004319753830194804,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      36,
+      45
+     ],
+     "prob": 0.0024677743839235907,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      38,
+      47
+     ],
+     "prob": 0.0043254584301727315,
+     "layer": 3,
+     "found": 3
+    }
+   ],
+   "t6_pairs": 7,
+   "t6_ok": 7,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  },
+  {
+   "seed": 310,
+   "n_features": 19,
+   "model_features": 55,
+   "probe_shots_total": 5440000,
+   "probe_circuits": 272,
+   "ler": {
+    "B0": 0.015924,
+    "P": 0.010822,
+    "P_T": 0.008014,
+    "O": 0.007763,
+    "S": 0.007985,
+    "P_T@2000": 0.011299,
+    "P_T@5000": 0.008538,
+    "P_T@20000": 0.008014
+   },
+   "fails": {
+    "B0": 15924,
+    "P": 10822,
+    "P_T": 8014,
+    "O": 7763,
+    "S": 7985,
+    "P_T@2000": 11299,
+    "P_T@5000": 8538,
+    "P_T@20000": 8014
+   },
+   "P_T<B0": {
+    "only_better_wrong": 2262,
+    "only_worse_wrong": 10172,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 1567,
+    "only_worse_wrong": 4375,
+    "p": 1.9846086641928117e-302
+   },
+   "P<B0": {
+    "only_better_wrong": 2175,
+    "only_worse_wrong": 7277,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 2101,
+    "only_worse_wrong": 10262,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 544,
+    "only_worse_wrong": 515,
+    "p": 0.82170092915627
+   },
+   "S<P_T": {
+    "only_better_wrong": 515,
+    "only_worse_wrong": 544,
+    "p": 0.19478389458370096
+   },
+   "B0<P_T": {
+    "only_better_wrong": 10172,
+    "only_worse_wrong": 2262,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.6251684842543805,
+   "gap_closure_P_T": 0.969243965200343,
+   "gap_closure_S": 0.9727974512927335,
+   "gap_closure_P_T@2000": 0.5667197647347139,
+   "gap_closure_P_T@5000": 0.9050361475309396,
+   "gap_closure_P_T@20000": 0.969243965200343,
+   "t2_n": 11,
+   "t2_ok": 11,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      16
+     ],
+     "prob": 0.0044318723405387585,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      7,
+      18
+     ],
+     "prob": 0.0037076480570033244,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      20,
+      31
+     ],
+     "prob": 0.005903213889624236,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      29,
+      38
+     ],
+     "prob": 0.0038391581086831546,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      34,
+      36
+     ],
+     "prob": 0.004618827834982471,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      34,
+      47
+     ],
+     "prob": 0.003863644124495387,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      36,
+      38
+     ],
+     "prob": 0.005286951327800775,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      40,
+      49
+     ],
+     "prob": 0.004265173282703369,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      40,
+      53
+     ],
+     "prob": 0.0022597037043366602,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      42,
+      53
+     ],
+     "prob": 0.0020954008649233693,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "single",
+     "q": [
+      45
+     ],
+     "prob": 0.009001227087396382,
+     "layer": 3,
+     "found": 3
+    }
+   ],
+   "t6_pairs": 10,
+   "t6_ok": 10,
+   "t7_qubits": 25,
+   "t7_ok": 25
+  }
+ ],
+ "quiet_d5": {
+  "seed": 401,
+  "n_features": 0,
+  "model_features": 0,
+  "probe_shots_total": 5440000,
+  "probe_circuits": 272,
+  "ler": {
+   "B0": 0.001174,
+   "P": 0.001203,
+   "P_T": 0.001174,
+   "O": 0.001174
+  },
+  "fails": {
+   "B0": 1174,
+   "P": 1203,
+   "P_T": 1174,
+   "O": 1174
+  },
+  "P_T<B0": {
+   "only_better_wrong": 0,
+   "only_worse_wrong": 0,
+   "p": 1.0
+  },
+  "P_T<P": {
+   "only_better_wrong": 21,
+   "only_worse_wrong": 50,
+   "p": 0.0003833824948706454
+  },
+  "P<B0": {
+   "only_better_wrong": 50,
+   "only_worse_wrong": 21,
+   "p": 0.9998484182932208
+  },
+  "O<B0": {
+   "only_better_wrong": 0,
+   "only_worse_wrong": 0,
+   "p": 1.0
+  },
+  "B0<P_T": {
+   "only_better_wrong": 0,
+   "only_worse_wrong": 0,
+   "p": 1.0
+  },
+  "gap_closure_P": null,
+  "gap_closure_P_T": null
+ },
+ "T2": {
+  "cases": 116,
+  "right": 116,
+  "fraction": 1.0,
+  "passed": true
+ },
+ "T3": {
+  "median_gap_closure": 0.9867592930892164,
+  "n": 10,
+  "excluded": 0,
+  "per_device": [
+   1.0178105501985253,
+   0.979371152886375,
+   1.0221204527780179,
+   1.001297337369494,
+   0.9939939939939939,
+   0.9848631239935587,
+   0.9801608579088471,
+   0.988655462184874,
+   0.9501051998797715,
+   0.969243965200343
+  ],
+  "passed": true
+ },
+ "T4": {
+  "significant": 10,
+  "passed": true
+ },
+ "T5": {
+  "p_P_T_worse": 1.0,
+  "ler": {
+   "B0": 0.001174,
+   "P": 0.001203,
+   "P_T": 0.001174,
+   "O": 0.001174
+  },
+  "model_features": 0,
+  "passed": true
+ },
+ "T6": {
+  "pairs": 106,
+  "right": 106,
+  "passed": true
+ },
+ "T7": {
+  "qubits": 250,
+  "within": 250,
+  "passed": true
+ },
+ "E1": {
+  "median_gap_closure_S": 1.0076468300527306,
+  "P_T_sig_better_than_S": 0,
+  "S_sig_better_than_P_T": 4,
+  "median_gap_closure_P": 0.6887405707562573
+ },
+ "E2": {
+  "2000": 0.8987219592592254,
+  "5000": 0.9556201816118135,
+  "20000": 0.9867592930892164
+ },
+ "d3": [
+  {
+   "seed": 301,
+   "n_features": 6,
+   "model_features": 18,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.029835,
+    "P": 0.019541,
+    "P_T": 0.011595,
+    "O": 0.015562,
+    "S": 0.015629
+   },
+   "fails": {
+    "B0": 29835,
+    "P": 19541,
+    "P_T": 11595,
+    "O": 15562,
+    "S": 15629
+   },
+   "P_T<B0": {
+    "only_better_wrong": 1175,
+    "only_worse_wrong": 19415,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 704,
+    "only_worse_wrong": 8650,
+    "p": 0.0
+   },
+   "P<B0": {
+    "only_better_wrong": 1253,
+    "only_worse_wrong": 11547,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 1006,
+    "only_worse_wrong": 15279,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 164,
+    "only_worse_wrong": 4198,
+    "p": 0.0
+   },
+   "S<P_T": {
+    "only_better_wrong": 4198,
+    "only_worse_wrong": 164,
+    "p": 1.0
+   },
+   "B0<P_T": {
+    "only_better_wrong": 19415,
+    "only_worse_wrong": 1175,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.721221887479857,
+   "gap_closure_P_T": 1.277937364254186,
+   "gap_closure_S": 0.9953058221817417,
+   "t2_n": 3,
+   "t2_ok": 3,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      12
+     ],
+     "prob": 0.004211554343107218,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      8,
+      10
+     ],
+     "prob": 0.0049214282297549905,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      12,
+      17
+     ],
+     "prob": 0.0033561011147323553,
+     "layer": 1,
+     "found": 1
+    }
+   ],
+   "t6_pairs": 3,
+   "t6_ok": 3,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  },
+  {
+   "seed": 302,
+   "n_features": 7,
+   "model_features": 22,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.060856,
+    "P": 0.069518,
+    "P_T": 0.069596,
+    "O": 0.061181,
+    "S": 0.061275
+   },
+   "fails": {
+    "B0": 60856,
+    "P": 69518,
+    "P_T": 69596,
+    "O": 61181,
+    "S": 61275
+   },
+   "P_T<B0": {
+    "only_better_wrong": 10133,
+    "only_worse_wrong": 1393,
+    "p": 1.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 1502,
+    "only_worse_wrong": 1424,
+    "p": 0.9279247456606265
+   },
+   "P<B0": {
+    "only_better_wrong": 10918,
+    "only_worse_wrong": 2256,
+    "p": 1.0
+   },
+   "O<B0": {
+    "only_better_wrong": 1139,
+    "only_worse_wrong": 814,
+    "p": 0.9999999999999286
+   },
+   "P_T<S": {
+    "only_better_wrong": 9556,
+    "only_worse_wrong": 1235,
+    "p": 1.0
+   },
+   "S<P_T": {
+    "only_better_wrong": 1235,
+    "only_worse_wrong": 9556,
+    "p": 0.0
+   },
+   "B0<P_T": {
+    "only_better_wrong": 1393,
+    "only_worse_wrong": 10133,
+    "p": 0.0
+   },
+   "gap_closure_P": null,
+   "gap_closure_P_T": null,
+   "gap_closure_S": null,
+   "t2_n": 5,
+   "t2_ok": 5,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      3
+     ],
+     "prob": 0.0037855687296510475,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      10,
+      12
+     ],
+     "prob": 0.003470050176920278,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      10,
+      17
+     ],
+     "prob": 0.006891075424676405,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      15,
+      17
+     ],
+     "prob": 0.006719683879029516,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      17,
+      19
+     ],
+     "prob": 0.006873848270938624,
+     "layer": 4,
+     "found": 4
+    }
+   ],
+   "t6_pairs": 5,
+   "t6_ok": 5,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  },
+  {
+   "seed": 303,
+   "n_features": 10,
+   "model_features": 24,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.026494,
+    "P": 0.02507,
+    "P_T": 0.025441,
+    "O": 0.025402,
+    "S": 0.025136
+   },
+   "fails": {
+    "B0": 26494,
+    "P": 25070,
+    "P_T": 25441,
+    "O": 25402,
+    "S": 25136
+   },
+   "P_T<B0": {
+    "only_better_wrong": 2483,
+    "only_worse_wrong": 3536,
+    "p": 2.15784320665885e-42
+   },
+   "P_T<P": {
+    "only_better_wrong": 1042,
+    "only_worse_wrong": 671,
+    "p": 1.0
+   },
+   "P<B0": {
+    "only_better_wrong": 1945,
+    "only_worse_wrong": 3369,
+    "p": 3.513441204377618e-86
+   },
+   "O<B0": {
+    "only_better_wrong": 2312,
+    "only_worse_wrong": 3404,
+    "p": 8.76860406886614e-48
+   },
+   "P_T<S": {
+    "only_better_wrong": 871,
+    "only_worse_wrong": 566,
+    "p": 0.9999999999999998
+   },
+   "S<P_T": {
+    "only_better_wrong": 566,
+    "only_worse_wrong": 871,
+    "p": 4.1603658794917304e-16
+   },
+   "B0<P_T": {
+    "only_better_wrong": 3536,
+    "only_worse_wrong": 2483,
+    "p": 1.0
+   },
+   "gap_closure_P": 1.3040293040293065,
+   "gap_closure_P_T": 0.9642857142857166,
+   "gap_closure_S": 1.2435897435897458,
+   "t2_n": 5,
+   "t2_ok": 5,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      8
+     ],
+     "prob": 0.004762995186983784,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      5
+     ],
+     "prob": 0.003931364816768512,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      10
+     ],
+     "prob": 0.00449994616909691,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      12,
+      17
+     ],
+     "prob": 0.005638127115665113,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      17,
+      19
+     ],
+     "prob": 0.0020784049032475647,
+     "layer": 1,
+     "found": 1
+    }
+   ],
+   "t6_pairs": 5,
+   "t6_ok": 5,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  },
+  {
+   "seed": 304,
+   "n_features": 8,
+   "model_features": 19,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.022513,
+    "P": 0.026307,
+    "P_T": 0.01677,
+    "O": 0.008654,
+    "S": 0.013869
+   },
+   "fails": {
+    "B0": 22513,
+    "P": 26307,
+    "P_T": 16770,
+    "O": 8654,
+    "S": 13869
+   },
+   "P_T<B0": {
+    "only_better_wrong": 971,
+    "only_worse_wrong": 6714,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 1132,
+    "only_worse_wrong": 10669,
+    "p": 0.0
+   },
+   "P<B0": {
+    "only_better_wrong": 10309,
+    "only_worse_wrong": 6515,
+    "p": 1.0
+   },
+   "O<B0": {
+    "only_better_wrong": 1359,
+    "only_worse_wrong": 15218,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 3271,
+    "only_worse_wrong": 370,
+    "p": 1.0
+   },
+   "S<P_T": {
+    "only_better_wrong": 370,
+    "only_worse_wrong": 3271,
+    "p": 0.0
+   },
+   "B0<P_T": {
+    "only_better_wrong": 6714,
+    "only_worse_wrong": 971,
+    "p": 1.0
+   },
+   "gap_closure_P": -0.2737571253337184,
+   "gap_closure_P_T": 0.4143877624648242,
+   "gap_closure_S": 0.6237102244029151,
+   "t2_n": 4,
+   "t2_ok": 4,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      8
+     ],
+     "prob": 0.002031642562032177,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      10,
+      12
+     ],
+     "prob": 0.002111254676518223,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      15,
+      17
+     ],
+     "prob": 0.003428063159282622,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "single",
+     "q": [
+      19
+     ],
+     "prob": 0.006700572961374951,
+     "layer": 1,
+     "found": 1
+    }
+   ],
+   "t6_pairs": 3,
+   "t6_ok": 3,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  },
+  {
+   "seed": 305,
+   "n_features": 9,
+   "model_features": 22,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.054265,
+    "P": 0.053498,
+    "P_T": 0.053582,
+    "O": 0.053647,
+    "S": 0.053608
+   },
+   "fails": {
+    "B0": 54265,
+    "P": 53498,
+    "P_T": 53582,
+    "O": 53647,
+    "S": 53608
+   },
+   "P_T<B0": {
+    "only_better_wrong": 1879,
+    "only_worse_wrong": 2562,
+    "p": 5.673850939258453e-25
+   },
+   "P_T<P": {
+    "only_better_wrong": 2104,
+    "only_worse_wrong": 2020,
+    "p": 0.9071868154490949
+   },
+   "P<B0": {
+    "only_better_wrong": 1229,
+    "only_worse_wrong": 1996,
+    "p": 3.808642217055291e-42
+   },
+   "O<B0": {
+    "only_better_wrong": 1783,
+    "only_worse_wrong": 2401,
+    "p": 6.123694478398623e-22
+   },
+   "P_T<S": {
+    "only_better_wrong": 39,
+    "only_worse_wrong": 65,
+    "p": 0.006918097533373943
+   },
+   "S<P_T": {
+    "only_better_wrong": 65,
+    "only_worse_wrong": 39,
+    "p": 0.9961001919075553
+   },
+   "B0<P_T": {
+    "only_better_wrong": 2562,
+    "only_worse_wrong": 1879,
+    "p": 1.0
+   },
+   "gap_closure_P": 1.2411003236246005,
+   "gap_closure_P_T": 1.1051779935275121,
+   "gap_closure_S": 1.0631067961165006,
+   "t2_n": 6,
+   "t2_ok": 6,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      8
+     ],
+     "prob": 0.005159110296326401,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      5
+     ],
+     "prob": 0.005499335437295615,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      8,
+      10
+     ],
+     "prob": 0.00597066396224719,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      8,
+      17
+     ],
+     "prob": 0.005751040618038516,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      10,
+      17
+     ],
+     "prob": 0.00487591463514549,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "single",
+     "q": [
+      15
+     ],
+     "prob": 0.007952146015978573,
+     "layer": 3,
+     "found": 3
+    }
+   ],
+   "t6_pairs": 5,
+   "t6_ok": 5,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  },
+  {
+   "seed": 306,
+   "n_features": 8,
+   "model_features": 22,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.023728,
+    "P": 0.022693,
+    "P_T": 0.022838,
+    "O": 0.022985,
+    "S": 0.023005
+   },
+   "fails": {
+    "B0": 23728,
+    "P": 22693,
+    "P_T": 22838,
+    "O": 22985,
+    "S": 23005
+   },
+   "P_T<B0": {
+    "only_better_wrong": 1444,
+    "only_worse_wrong": 2334,
+    "p": 3.8436591685246366e-48
+   },
+   "P_T<P": {
+    "only_better_wrong": 800,
+    "only_worse_wrong": 655,
+    "p": 0.9999360733927901
+   },
+   "P<B0": {
+    "only_better_wrong": 1083,
+    "only_worse_wrong": 2118,
+    "p": 3.1044510625537876e-76
+   },
+   "O<B0": {
+    "only_better_wrong": 1495,
+    "only_worse_wrong": 2238,
+    "p": 1.8761710707111988e-34
+   },
+   "P_T<S": {
+    "only_better_wrong": 314,
+    "only_worse_wrong": 481,
+    "p": 1.7259620508774818e-09
+   },
+   "S<P_T": {
+    "only_better_wrong": 481,
+    "only_worse_wrong": 314,
+    "p": 0.999999998886023
+   },
+   "B0<P_T": {
+    "only_better_wrong": 2334,
+    "only_worse_wrong": 1444,
+    "p": 1.0
+   },
+   "gap_closure_P": 1.393001345895016,
+   "gap_closure_P_T": 1.1978465679676955,
+   "gap_closure_S": 0.9730820995962279,
+   "t2_n": 5,
+   "t2_ok": 5,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      8
+     ],
+     "prob": 0.002620150634982065,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      10
+     ],
+     "prob": 0.007808562993619205,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      8
+     ],
+     "prob": 0.005740007424614367,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      8,
+      17
+     ],
+     "prob": 0.005493669336461418,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "single",
+     "q": [
+      15
+     ],
+     "prob": 0.010866977531635513,
+     "layer": 2,
+     "found": 2
+    }
+   ],
+   "t6_pairs": 4,
+   "t6_ok": 4,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  },
+  {
+   "seed": 307,
+   "n_features": 6,
+   "model_features": 17,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.044684,
+    "P": 0.032235,
+    "P_T": 0.032122,
+    "O": 0.032128,
+    "S": 0.032174
+   },
+   "fails": {
+    "B0": 44684,
+    "P": 32235,
+    "P_T": 32122,
+    "O": 32128,
+    "S": 32174
+   },
+   "P_T<B0": {
+    "only_better_wrong": 1309,
+    "only_worse_wrong": 13871,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 214,
+    "only_worse_wrong": 327,
+    "p": 6.759331814142237e-07
+   },
+   "P<B0": {
+    "only_better_wrong": 1318,
+    "only_worse_wrong": 13767,
+    "p": 0.0
+   },
+   "O<B0": {
+    "only_better_wrong": 1309,
+    "only_worse_wrong": 13865,
+    "p": 0.0
+   },
+   "P_T<S": {
+    "only_better_wrong": 200,
+    "only_worse_wrong": 252,
+    "p": 0.00817628813485232
+   },
+   "S<P_T": {
+    "only_better_wrong": 252,
+    "only_worse_wrong": 200,
+    "p": 0.9937077886451229
+   },
+   "B0<P_T": {
+    "only_better_wrong": 13871,
+    "only_worse_wrong": 1309,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.9914781777636188,
+   "gap_closure_P_T": 1.000477859190825,
+   "gap_closure_S": 0.9963364128703405,
+   "t2_n": 4,
+   "t2_ok": 4,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      1,
+      3
+     ],
+     "prob": 0.0063523042419791195,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      8
+     ],
+     "prob": 0.00533682113402552,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      10
+     ],
+     "prob": 0.003361652485754559,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      8,
+      17
+     ],
+     "prob": 0.005058186405959203,
+     "layer": 1,
+     "found": 1
+    }
+   ],
+   "t6_pairs": 4,
+   "t6_ok": 4,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  },
+  {
+   "seed": 308,
+   "n_features": 2,
+   "model_features": 5,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.004302,
+    "P": 0.004144,
+    "P_T": 0.003868,
+    "O": 0.003796,
+    "S": 0.003695
+   },
+   "fails": {
+    "B0": 4302,
+    "P": 4144,
+    "P_T": 3868,
+    "O": 3796,
+    "S": 3695
+   },
+   "P_T<B0": {
+    "only_better_wrong": 217,
+    "only_worse_wrong": 651,
+    "p": 2.281241666741217e-51
+   },
+   "P_T<P": {
+    "only_better_wrong": 1087,
+    "only_worse_wrong": 1363,
+    "p": 1.337259520510587e-08
+   },
+   "P<B0": {
+    "only_better_wrong": 806,
+    "only_worse_wrong": 964,
+    "p": 9.421942089622143e-05
+   },
+   "O<B0": {
+    "only_better_wrong": 508,
+    "only_worse_wrong": 1014,
+    "p": 2.5262098995168074e-39
+   },
+   "P_T<S": {
+    "only_better_wrong": 442,
+    "only_worse_wrong": 269,
+    "p": 0.9999999999727369
+   },
+   "S<P_T": {
+    "only_better_wrong": 269,
+    "only_worse_wrong": 442,
+    "p": 4.5295166909416475e-11
+   },
+   "B0<P_T": {
+    "only_better_wrong": 651,
+    "only_worse_wrong": 217,
+    "p": 1.0
+   },
+   "gap_closure_P": 0.31225296442687756,
+   "gap_closure_P_T": 0.857707509881423,
+   "gap_closure_S": 1.1996047430830037,
+   "t2_n": 1,
+   "t2_ok": 1,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      10
+     ],
+     "prob": 0.0058442494977263915,
+     "layer": 4,
+     "found": 4
+    }
+   ],
+   "t6_pairs": 1,
+   "t6_ok": 1,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  },
+  {
+   "seed": 309,
+   "n_features": 7,
+   "model_features": 19,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.020018,
+    "P": 0.020118,
+    "P_T": 0.017788,
+    "O": 0.019906,
+    "S": 0.019869
+   },
+   "fails": {
+    "B0": 20018,
+    "P": 20118,
+    "P_T": 17788,
+    "O": 19906,
+    "S": 19869
+   },
+   "P_T<B0": {
+    "only_better_wrong": 435,
+    "only_worse_wrong": 2665,
+    "p": 0.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 453,
+    "only_worse_wrong": 2783,
+    "p": 0.0
+   },
+   "P<B0": {
+    "only_better_wrong": 159,
+    "only_worse_wrong": 59,
+    "p": 0.9999999999984239
+   },
+   "O<B0": {
+    "only_better_wrong": 453,
+    "only_worse_wrong": 565,
+    "p": 0.0002487184306805242
+   },
+   "P_T<S": {
+    "only_better_wrong": 655,
+    "only_worse_wrong": 2736,
+    "p": 2.0853941363600853e-300
+   },
+   "S<P_T": {
+    "only_better_wrong": 2736,
+    "only_worse_wrong": 655,
+    "p": 1.0
+   },
+   "B0<P_T": {
+    "only_better_wrong": 2665,
+    "only_worse_wrong": 435,
+    "p": 1.0
+   },
+   "gap_closure_P": -0.8928571428571296,
+   "gap_closure_P_T": 19.910714285714104,
+   "gap_closure_S": 1.3303571428571295,
+   "t2_n": 4,
+   "t2_ok": 4,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      8,
+      15
+     ],
+     "prob": 0.004654911377948331,
+     "layer": 3,
+     "found": 3
+    },
+    {
+     "kind": "pair",
+     "q": [
+      8,
+      17
+     ],
+     "prob": 0.0026606383030775087,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      15,
+      17
+     ],
+     "prob": 0.0025376513881291674,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "single",
+     "q": [
+      5
+     ],
+     "prob": 0.006159461011638784,
+     "layer": 3,
+     "found": 3
+    }
+   ],
+   "t6_pairs": 3,
+   "t6_ok": 3,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  },
+  {
+   "seed": 310,
+   "n_features": 6,
+   "model_features": 17,
+   "probe_shots_total": 3200000,
+   "probe_circuits": 160,
+   "ler": {
+    "B0": 0.023538,
+    "P": 0.023411,
+    "P_T": 0.032619,
+    "O": 0.023499,
+    "S": 0.023255
+   },
+   "fails": {
+    "B0": 23538,
+    "P": 23411,
+    "P_T": 32619,
+    "O": 23499,
+    "S": 23255
+   },
+   "P_T<B0": {
+    "only_better_wrong": 10000,
+    "only_worse_wrong": 919,
+    "p": 1.0
+   },
+   "P_T<P": {
+    "only_better_wrong": 10162,
+    "only_worse_wrong": 954,
+    "p": 1.0
+   },
+   "P<B0": {
+    "only_better_wrong": 851,
+    "only_worse_wrong": 978,
+    "p": 0.001603107580679444
+   },
+   "O<B0": {
+    "only_better_wrong": 404,
+    "only_worse_wrong": 443,
+    "p": 0.09581269170137778
+   },
+   "P_T<S": {
+    "only_better_wrong": 10068,
+    "only_worse_wrong": 704,
+    "p": 1.0
+   },
+   "S<P_T": {
+    "only_better_wrong": 704,
+    "only_worse_wrong": 10068,
+    "p": 0.0
+   },
+   "B0<P_T": {
+    "only_better_wrong": 919,
+    "only_worse_wrong": 10000,
+    "p": 0.0
+   },
+   "gap_closure_P": 3.2564102564101516,
+   "gap_closure_P_T": -232.8461538461489,
+   "gap_closure_S": 7.256410256410063,
+   "t2_n": 4,
+   "t2_ok": 4,
+   "t2_cases": [
+    {
+     "kind": "pair",
+     "q": [
+      3,
+      8
+     ],
+     "prob": 0.003545220892271289,
+     "layer": 1,
+     "found": 1
+    },
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      10
+     ],
+     "prob": 0.003076351020508642,
+     "layer": 4,
+     "found": 4
+    },
+    {
+     "kind": "pair",
+     "q": [
+      5,
+      12
+     ],
+     "prob": 0.004473916556445348,
+     "layer": 2,
+     "found": 2
+    },
+    {
+     "kind": "pair",
+     "q": [
+      15,
+      17
+     ],
+     "prob": 0.0036895749701221095,
+     "layer": 2,
+     "found": 2
+    }
+   ],
+   "t6_pairs": 4,
+   "t6_ok": 4,
+   "t7_qubits": 9,
+   "t7_ok": 9
+  }
+ ],
+ "E3": {
+  "median_gap_closure_P_T": 1.000477859190825,
+  "median_gap_closure_P": 0.9914781777636188,
+  "median_gap_closure_S": 1.0631067961165006,
+  "oracle_not_better": 1,
+  "P_T_sig_better_than_B0": 8
+ },
+ "E4": {
+  "circuits_d5": 272,
+  "shots_per_circuit": 20000,
+  "total_shots_d5": 5440000
+ },
+ "seconds": 231.88715171813965
+}

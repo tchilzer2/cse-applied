@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "CSE Applied: putting the Chilzer State Engine to work on real problems. Phase 1, Part 1: crosstalk and the error-correction decoder (simulation)"
-version: "v0.1.0"
+title: "CSE Applied: putting the Chilzer State Engine to work on real problems. Phase 1, Parts 1 and 1b: crosstalk, its timing and the error-correction decoder (simulation)"
+version: "v0.2.0"
 date-released: 2026-12-10
 doi: 10.5281/zenodo.25067203
 url: "https://github.com/tchilzer2/cse-applied"

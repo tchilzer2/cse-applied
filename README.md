@@ -8,7 +8,24 @@ honestly whether they help: predictions written down first, strong existing meth
 result reported, whichever way it goes.*
 
 **DOI** [10.5281/zenodo.25067203](https://doi.org/10.5281/zenodo.25067203) (all versions; v0.3.0:
-10.5281/zenodo.25073584; v0.2.1: 10.5281/zenodo.25072456; v0.2.0: 10.5281/zenodo.25068800; v0.1.0: 10.5281/zenodo.25067204) · **Page** https://quantum.chilzer.com/applied · **Code** https://github.com/tchilzer2/cse-applied
+[10.5281/zenodo.25073584](https://doi.org/10.5281/zenodo.25073584); v0.2.1: [10.5281/zenodo.25072456](https://doi.org/10.5281/zenodo.25072456); v0.2.0: [10.5281/zenodo.25068800](https://doi.org/10.5281/zenodo.25068800); v0.1.0: [10.5281/zenodo.25067204](https://doi.org/10.5281/zenodo.25067204))
+· **Page** [quantum.chilzer.com/applied](https://quantum.chilzer.com/applied)
+· **Code** [github.com/tchilzer2/cse-applied](https://github.com/tchilzer2/cse-applied)
+· **Data** [huggingface.co/datasets/LightSoldier7/cse-applied](https://huggingface.co/datasets/LightSoldier7/cse-applied)
+· **Cite** [quantum.chilzer.com/library/25067203](https://quantum.chilzer.com/library/25067203)
+
+### Start here
+
+| Part | What it is | Predictions (written first) | Results | Status |
+|---|---|---|---|---|
+| Phase 1, Part 1 | Sentinel probe + 2 × 2 context design, decoder (simulation) | [PREDICTIONS_P1_PART1.md](PREDICTIONS_P1_PART1.md) | [RESULTS_P1_PART1.md](RESULTS_P1_PART1.md) | done, 7 of 9 passed |
+| Phase 1, Part 1b | Timing-resolved probe, 8 contexts, 3-bit shaper engine (simulation) | [PREDICTIONS_P1B.md](PREDICTIONS_P1B.md) | [RESULTS_P1B.md](RESULTS_P1B.md) | done, 7 of 7 passed |
+| Phase 1, Part 2a | The probe on IBM's Heron chip ibm_kingston | [PREDICTIONS_P2A.md](PREDICTIONS_P2A.md) | [EXPLORATORY_P2A.md](EXPLORATORY_P2A.md) (preview run, follow-up Z, leads) | first look done; scored main run next |
+| What comes next | The next IBM runs, when they fit, and their cost | - | [NEXT_RUNS.md](NEXT_RUNS.md) | planned |
+
+Who did what: [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · How to cite: [CITATION.cff](CITATION.cff) · Every number in the
+results comes from a file in [`results/`](results/), every chart from [`charts/`](charts/) and the script that drew
+it (see [Files](#files)).
 
 | Phase | Problem | Status |
 |---|---|---|
@@ -172,5 +189,10 @@ Code: PolyForm Noncommercial 1.0.0 ([LICENSE.md](LICENSE.md)). Documents, result
 Commercial use: a private agreement with the author. Chilzer State Engine™ and the other names in
 [TRADEMARKS.md](TRADEMARKS.md) are trademarks of Thomas Michael Chilzer Jr.
 
-Contact: https://github.com/tchilzer2 · tchilzer2@gmail.com · Discord: lightsoldier1779 · community server
-https://discord.gg/TWa6tRzSux
+Find it everywhere: [Zenodo (DOI)](https://doi.org/10.5281/zenodo.25067203) ·
+[GitHub](https://github.com/tchilzer2/cse-applied) ·
+[Hugging Face data](https://huggingface.co/datasets/LightSoldier7/cse-applied) ·
+[quantum.chilzer.com/applied](https://quantum.chilzer.com/applied)
+
+Contact: [github.com/tchilzer2](https://github.com/tchilzer2) · tchilzer2@gmail.com · Discord: lightsoldier1779 ·
+community server [discord.gg/TWa6tRzSux](https://discord.gg/TWa6tRzSux)
